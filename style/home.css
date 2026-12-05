@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Homescreen (Einstiegspunkt) – Hintergrundbild img/home.png (Click-Dummy)
+   Das Bild enthält den Geräterahmen; es wird so skaliert/verschoben, dass nur
+   der Bildschirmbereich den App-Rahmen füllt (Rahmen wird abgeschnitten).
+   ========================================================================== */
+.home-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: #0a2a8f url("../img/home.png") 50% 49% / 112.1% 105.4% no-repeat;
+  transition:
+    transform 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.4s ease;
+  will-change: transform, opacity;
+}
+.home-screen.launching {
+  /* transform: scale(9); */
+  opacity: 0;
+  pointer-events: none;
+}
+.home-screen.gone {
+  display: none;
+}
+
+/* Unsichtbare Klickbox um das DIDIDA-Icon (Position in % des Bildschirms) */
+.home-hotspot {
+  position: absolute;
+  left: 7.4%;
+  top: 56.4%;
+  width: 15.9%;
+  height: 9.3%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+/* Feedback-Fläche über dem Icon-Quadrat */
+.home-hotspot::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: 22%;
+  background: rgba(255, 255, 255, 0);
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.home-hotspot:hover::before,
+.home-hotspot:focus-visible::before {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 6px 18px rgba(255, 158, 109, 0.6),
+    0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+.home-hotspot:active::before {
+  transform: scale(0.92);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* iOS Home-Indikator in der App (führt zurück zum Homescreen) */
+.home-indicator-btn {
+  display: block;
+  width: 100%;
+  padding: 6px 0 2px;
+  margin-top: 2px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.home-indicator-btn > div {
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+.home-indicator-btn:hover > div {
+  transform: scaleX(1.12);
+  opacity: 1;
+}
+.home-indicator-btn:active > div {
+  transform: scaleX(0.9);
+}
+
+/* Splash: orangener Hintergrund, Lottie-Logo-Reveal (liegt unter dem Homescreen, über der App) */
+.splash {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-primary, #ff9e6d);
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+.splash.show { display: flex; }
+.splash.hide { opacity: 0; pointer-events: none; }
+.splash-lottie { width: 72%; }

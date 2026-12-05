@@ -1,0 +1,283 @@
+[
+  {
+    "num": 1,
+    "chapter": 1,
+    "clock": "22:05",
+    "dayPill": "일요일 밤",
+    "diText": "디디다 · 첫 만남",
+    "type": "didi-chat",
+    "divider": "일요일 - 10:05",
+    "text": "안녕, 난 <strong>디디</strong>야. 내일부터 너랑 하루를 같이 걸어갈게. 몇 가지만 물어봐도 될까?",
+    "nextPreview": "📸 학습 자료 3장 사진 업로드하기",
+    "nextRoleHint": "지우 행동 · 탭(↑)하여 사진 올리기"
+  },
+  {
+    "num": 2,
+    "chapter": 1,
+    "clock": "22:06",
+    "dayPill": "일요일 밤",
+    "diText": "자료 3장 업로드됨",
+    "type": "scan-card",
+    "nextPreview": "디디의 자료 분석 결과 확인하기",
+    "nextRoleHint": "디디 응답 · 탭(↑)하여 계속"
+  },
+  {
+    "num": 3,
+    "chapter": 1,
+    "clock": "22:06",
+    "dayPill": "일요일 밤",
+    "diText": "32강 · 화/목 학원 인식 완료",
+    "type": "didi-chat",
+    "text": "<strong>수학 인강 32강</strong> 남았고, 학원은 <strong>화·목 19시</strong>네! 별도로 계획표 쓰지 않아도 내가 매일 루틴으로 쪼개둘게.",
+    "nextPreview": "목표 대학 & 취약 과목 질문 듣기",
+    "nextRoleHint": "디디 질문 · 탭(↑)하여 계속"
+  },
+  {
+    "num": 4,
+    "chapter": 1,
+    "clock": "22:13",
+    "dayPill": "일요일 밤",
+    "diText": "디디다 · 학습 진단",
+    "type": "didi-chat",
+    "text": "목표 대학이랑 지금 제일 걱정되는 과목이 뭐야?",
+    "nextPreview": "수학... 작년 수능 미적분에서 다 무너졌어.",
+    "nextRoleHint": "지우 메시지 · 탭(↑)하여 전송"
+  },
+  {
+    "num": 5,
+    "chapter": 1,
+    "clock": "22:14",
+    "dayPill": "일요일 밤",
+    "diText": "취약 과목: 수학(미적분)",
+    "type": "user-chat",
+    "text": "수학... 작년 수능 미적분에서 다 무너졌어.",
+    "nextPreview": "디디의 오전 시간표 배치 답변 보기",
+    "nextRoleHint": "디디 응답 · 탭(↑)하여 계속"
+  },
+  {
+    "num": 6,
+    "chapter": 1,
+    "clock": "22:14",
+    "dayPill": "일요일 밤",
+    "diText": "오전 골든타임 수학 배치",
+    "type": "didi-chat",
+    "text": "그럼 머리가 제일 맑은 <strong>오전에 수학</strong>을 배치할게. 집중력이 높을 때 미적분부터 잡아가자.",
+    "nextPreview": "기상 시간 & 핸드폰 습관 질문 듣기",
+    "nextRoleHint": "디디 질문 · 탭(↑)하여 계속"
+  },
+  {
+    "num": 7,
+    "chapter": 1,
+    "clock": "22:18",
+    "dayPill": "일요일 밤",
+    "diText": "디디다 · 습관 체크",
+    "type": "didi-chat",
+    "text": "보통 몇 시에 일어나? 공부하다 딴길로 샐 땐 주로 뭐 봐?",
+    "nextPreview": "8시쯤. 사실 시계만 보려다 쇼츠로 빠지게 돼.",
+    "nextRoleHint": "지우 메시지 · 탭(↑)하여 전송"
+  },
+  {
+    "num": 8,
+    "chapter": 1,
+    "clock": "22:18",
+    "dayPill": "일요일 밤",
+    "diText": "기상 08:00 · 쇼츠 유혹 파악",
+    "type": "user-chat",
+    "text": "8시쯤. 사실 시계만 보려다 쇼츠로 빠지게 돼.",
+    "nextPreview": "디디의 공감 & 휴식 약속 보기",
+    "nextRoleHint": "디디 응답 · 탭(↑)하여 계속"
+  },
+  {
+    "num": 9,
+    "chapter": 1,
+    "clock": "22:19",
+    "dayPill": "일요일 밤",
+    "diText": "내일 08:10 알림 예약됨",
+    "type": "didi-chat",
+    "text": "솔직하게 말해줘서 고마워. 자책할 필요 없어! 대신 쉬는 시간마다 끝나는 시간을 같이 정하자.",
+    "nextPreview": "☀️ 월요일 08:10 아침 브리핑 알람 받기",
+    "nextRoleHint": "디디 먼저 알림 · 탭(↑)하여 실행"
+  },
+  {
+    "num": 10,
+    "chapter": 2,
+    "clock": "08:10",
+    "dayPill": "월요일 오전",
+    "diText": "08:10 아침 브리핑 도착",
+    "type": "proactive-takeover",
+    "divider": "월요일 - 08:10",
+    "takeover": {
+      "badge": "아침 브리핑",
+      "icon": "☀️",
+      "time": "08:10",
+      "title": "좋은 아침이야, 지우야 ☀️",
+      "layout": "alert",
+      "alertIcon": "📝",
+      "notesTitle": "잊지 않기",
+      "notes": [
+        "영어 단어장 독서실 사물함에 있는지 확인하기!"
+      ],
+      "notesHighlight": "👉 자리에 앉으면 노트부터 펼쳐보자 :)",
+      "timetableTitle": "오늘의 학습 시간표",
+      "timetable": [
+        {
+          "time": "09:30",
+          "title": "수학 인강 13~14강"
+        },
+        {
+          "time": "10:30",
+          "title": "수학 기출 15문제"
+        },
+        {
+          "time": "13:30",
+          "title": "국어 문학 1강"
+        },
+        {
+          "time": "15:00",
+          "title": "영어 어휘+독해 2지문"
+        },
+        {
+          "time": "16:30",
+          "title": "산책 휴식 20분"
+        },
+        {
+          "time": "17:00",
+          "title": "국어 비문학 3지문"
+        },
+        {
+          "time": "21:00",
+          "title": "오늘 오답 복습"
+        }
+      ],
+      "primaryBtn": "브리핑 확인",
+      "chatCardTitle": "☀️ 아침 브리핑",
+      "chatCardText": "12강 복습 노트 10분 + 사물함 영어 단어장 확인! 자리에 앉으면 노트부터 펼쳐보자."
+    },
+    "nextPreview": "디디야, 수학 기출 15문제 중에 13문제 풀었어!...",
+    "nextRoleHint": "지우 메시지 · 탭(↑)하여 전송"
+  },
+  {
+    "num": 11,
+    "chapter": 2,
+    "clock": "12:30",
+    "dayPill": "월요일 점심",
+    "diText": "독서실 오전 집중 완료",
+    "type": "user-chat",
+    "divider": "월요일 - 12:30",
+    "text": "디디야, 수학 기출 15문제 중에 13문제 풀었어! 배고파서 밥 먹으러 갈래. 아, 오늘 7시에 갑자기 가족 저녁 식사가 생겼어.",
+    "nextPreview": "디디의 실시간 일정 조정 & 이월 보기",
+    "nextRoleHint": "디디 응답 · 탭(↑)하여 계속"
+  },
+  {
+    "num": 12,
+    "chapter": 2,
+    "clock": "12:31",
+    "dayPill": "월요일 점심",
+    "diText": "오답 복습 → 수요일로 이월됨",
+    "type": "didi-reschedule",
+    "text": "13문제나 풀었네, 정말 잘했어! 저녁 식사 시간 고려해서 <strong>비문학은 2지문으로 줄이고</strong>, 오늘 <strong>오답 복습은 이틀 뒤(수요일)로 옮겨둘게</strong>. 맛있게 먹어!",
+    "nextPreview": "📚 13:30 점심 후 공부 복귀 알림 받기",
+    "nextRoleHint": "디디 먼저 알림 · 탭(↑)하여 실행"
+  },
+  {
+    "num": 13,
+    "chapter": 3,
+    "clock": "13:30",
+    "dayPill": "월요일 오후",
+    "diText": "13:30 공부 복귀 알림",
+    "type": "proactive-takeover",
+    "divider": "월요일 - 13:30",
+    "takeover": {
+      "badge": "디디 먼저 알림 · 점심 후 복귀",
+      "icon": "📚",
+      "time": "13:30",
+      "title": "점심 맛있게 먹었어?",
+      "bodyHtml": "<div class=\"ios-glass-card rounded-[22px] p-5 text-center space-y-2.5\"> <p class=\"text-[15.5px] leading-[1.55] text-[#18191B]\"> 이제 슬슬 다시 공부할 시간이야.<br/> 다음은 <strong>국어 문학 1강</strong>이야! </p> <span class=\"inline-block px-3 py-1 rounded-full bg-[#FFF3EC] text-[11.5px] font-semibold text-[#18191B]\"> 짧은 휴식이 길어지지 않게 바로 복귀 </span> </div>",
+      "primaryBtn": "공부 복귀하기",
+      "userReplyAfterDismiss": "응, 다시 자리 앉아서 국어 문학 시작할게!",
+      "chatCardTitle": "📚 점심 후 복귀 알림",
+      "chatCardText": "점심 맛있게 먹었어? 이제 슬슬 다시 공부할 시간이야. 다음은 국어 문학 1강이야!"
+    },
+    "nextPreview": "🎧 16:30 산책 휴식 (20분) 알림 받기",
+    "nextRoleHint": "디디 먼저 알림 · 탭(↑)하여 실행"
+  },
+  {
+    "num": 14,
+    "chapter": 3,
+    "clock": "16:30",
+    "dayPill": "월요일 오후",
+    "diText": "16:30 산책 휴식 도착",
+    "type": "proactive-takeover",
+    "divider": "월요일 - 16:30",
+    "takeover": {
+      "badge": "디디 먼저 알림 · 산책 휴식",
+      "icon": "🎧",
+      "time": "16:30",
+      "title": "잠깐 쉬어갈 시간이야.",
+      "bodyHtml": "<div class=\"space-y-3 text-left\"> <div class=\"ios-glass-card rounded-[20px] p-4\"> <p class=\"text-[14.5px] leading-[1.55] text-[#18191B]\"> 지금까지 너무 잘했어! 풀던 문제만 마무리하고 잠깐 나가서 걸어보자. 산책하면서 들을 노래도 골라놨어. </p> </div> <div class=\"ios-glass-accent rounded-[18px] p-3.5 flex items-center justify-between\"> <div class=\"flex items-center gap-2.5\"> <div class=\"w-10 h-10 rounded-[12px] bg-[#18191B] text-white flex items-center justify-center text-[16px]\">🎵</div> <div> <p class=\"text-[13px] font-bold text-[#18191B]\">산책 리프레시 플레이리스트</p> <p class=\"text-[11px] text-[#686D76]\">Spotify · Apple Music 바로 열기</p> </div> </div> <span class=\"px-2.5 py-1 rounded-full bg-white text-[11px] font-bold text-[#18191B] border border-[#FF9E6D]/40\">20분</span> </div> </div>",
+      "primaryBtn": "휴식 수락",
+      "secondaryBtn": "미루기",
+      "startWalkTimer": true,
+      "chatCardTitle": "🎧 산책 휴식 (20분)",
+      "chatCardText": "잠깐 쉬어갈 시간이야! 산책하면서 들을 Spotify / Apple Music 음악 제안과 함께 20분 타이머를 시작했어."
+    },
+    "nextPreview": "🍽️ 18:20 저녁 식사 전 체크 알림 받기",
+    "nextRoleHint": "디디 먼저 알림 · 탭(↑)하여 실행"
+  },
+  {
+    "num": 15,
+    "chapter": 3,
+    "clock": "18:20",
+    "dayPill": "월요일 저녁",
+    "diText": "18:20 저녁 전 완료 체크",
+    "type": "proactive-takeover",
+    "divider": "월요일 - 18:20",
+    "takeover": {
+      "badge": "디디 먼저 알림 · 저녁 전 체크",
+      "icon": "🍽️",
+      "time": "18:20",
+      "title": "곧 저녁 먹을 시간이네!",
+      "bodyHtml": "<div class=\"ios-glass-card rounded-[22px] p-5 text-center space-y-2\"> <p class=\"text-[15.5px] leading-[1.55] text-[#18191B]\"> 조정해 둔 <strong>국어 비문학 2지문</strong>은<br/>다 끝냈어? </p> <span class=\"inline-block px-3 py-1 rounded-full bg-[#FFF3EC] text-[11.5px] font-semibold text-[#18191B]\"> 19:00 가족 저녁 식사 전 마무리 </span> </div>",
+      "primaryBtn": "응, 끝냈어",
+      "userReplyAfterDismiss": "응, 비문학 2지문 다 끝내고 집 가는 길!",
+      "chatCardTitle": "🍽️ 저녁 전 체크",
+      "chatCardText": "곧 저녁 먹을 시간이네! 조정해 둔 국어 비문학 2지문은 다 끝냈어?"
+    },
+    "nextPreview": "🌙 22:30 오늘의 기록 저녁 회고 받기",
+    "nextRoleHint": "디디 먼저 알림 · 탭(↑)하여 실행"
+  },
+  {
+    "num": 16,
+    "chapter": 3,
+    "clock": "22:30",
+    "dayPill": "월요일 밤",
+    "diText": "총 순공 시간 6시간 40분",
+    "type": "proactive-takeover",
+    "divider": "월요일 - 22:30",
+    "takeover": {
+      "badge": "디디 먼저 알림 · 오늘의 기록",
+      "icon": "🌙",
+      "time": "22:30",
+      "title": "오늘 하루 어땠어?",
+      "bodyHtml": "<div class=\"space-y-2.5 text-left\"> <div class=\"ios-glass-accent rounded-[20px] p-4 space-y-2\"> <div class=\"flex items-center justify-between\"> <span class=\"text-[11.5px] font-bold text-[#686D76]\">오늘의 기록</span> <span class=\"px-2.5 py-0.5 rounded-full bg-white text-[11px] font-bold text-[#18191B]\">정말 잘했어!</span> </div> <p class=\"text-[26px] font-bold tracking-[-0.03em] text-[#18191B] tabular-nums leading-tight\"> 총 순공 시간: 6시간 40분 </p> <p class=\"text-[12px] text-[#18191B] leading-[1.45]\"> • 완료: <strong>수학 인강 2강</strong> · <strong>기출 13문제</strong> · <strong>비문학 2지문</strong> </p> <div class=\"bg-white/90 rounded-[12px] p-2.5 text-[11.5px] text-[#18191B] space-y-1 border border-[#ECEEF0]\"> <p>• <strong>내일 첫 시작:</strong> 남은 수학 기출 2문제</p> <p>• <strong>오답 복습:</strong> 화·목 학원 피해 <strong>이틀 뒤(수요일)</strong> 배치</p> </div> </div> </div>",
+      "primaryBtn": "오늘 하루 마무리",
+      "chatCardTitle": "🌙 오늘의 기록 · 총 순공 시간: 6시간 40분",
+      "chatCardText": "수학 인강 2강 · 기출 13문제 · 비문학 2지문 완료! 남은 수학 2문제는 내일 첫 시작으로, 오답 복습은 이틀 뒤(수요일)로 배치했어."
+    },
+    "nextPreview": "오후에 잠깐 쳐졌는데 끝까지 해냈어.",
+    "nextRoleHint": "지우 마지막 소감 · 탭(↑)하여 전송"
+  },
+  {
+    "num": 17,
+    "chapter": 3,
+    "clock": "22:31",
+    "dayPill": "월요일 밤",
+    "diText": "화~금 오후 50/10 패턴 반영됨",
+    "type": "closing-dialogue",
+    "userText": "오후에 잠깐 쳐졌는데 끝까지 해냈어.",
+    "didiText": "기억해둘게! 그럼 내일(화요일)부터는 <strong>오후에 50분 공부하고 10분씩 자주 쉬는 패턴</strong>으로 배치해 볼게. 오늘 정말 고생 많았어.",
+    "nextPreview": "📅 주간 일정에서 50/10 패턴 & 수요일 이월 확인하기",
+    "nextRoleHint": "시나리오 완료 · 탭(↑)하여 캘린더 열기",
+    "isFinalStep": true
+  }
+]

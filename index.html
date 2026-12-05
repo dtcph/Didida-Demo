@@ -1,258 +1,445 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>디디다 (Didi Da) – iOS Interactive Prototype</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>디디다 (Didi Da) – iOS Interactive Prototype</title>
 
-  <!-- Korean Standard UI Font: Pretendard + Tailwind CSS -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Korean Standard UI Font: Pretendard + Tailwind CSS -->
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
 
-  <link rel="stylesheet" href="style/main.css" />
-</head>
-<body>
-
-  <!-- iPhone 16 Pro Shell -->
-  <main class="iphone-frame" id="app-shell">
-    <div class="ambient-orb-1"></div>
-    <div class="ambient-orb-2"></div>
-
-    <!-- =====================================================================
-         iOS Status Bar & Dynamic Island
+    <link rel="stylesheet" href="style/main.css" />
+    <link rel="stylesheet" href="style/home.css" />
+  </head>
+  <body>
+    <!-- iPhone 16 Pro Shell -->
+    <div class="device" id="device">
+      <main class="iphone-frame" id="app-shell">
+        <!-- =====================================================================
+         iOS Status Bar: Uhrzeit = Text (wird von der Demo gesetzt),
+         Signal/WLAN/Akku = Ausschnitt aus img/Status bar - iPhone.png.
+         Die Dynamic Island kommt aus dem Bezel-Bild.
          ===================================================================== -->
-    <header class="relative z-40 pt-3 px-6 pb-2 flex items-center justify-between select-none shrink-0">
-      <span id="ios-clock" class="text-[14px] font-semibold tracking-tight text-[#18191B] tabular-nums w-14">22:05</span>
+        <header
+          class="relative z-40 h-[64px] pl-[56px] pr-[35px] flex items-center justify-between select-none shrink-0"
+        >
+          <span
+            id="ios-clock"
+            class="text-[17px] font-semibold tracking-tight text-[#18191B] tabular-nums"
+            >22:05</span
+          >
+          <div
+            class="status-icons"
+            role="img"
+            aria-label="Signal, WLAN, Akku"
+          ></div>
+        </header>
 
-      <div id="dynamic-island" class="dynamic-island bg-[#18191B] text-white rounded-full h-[30px] px-3.5 flex items-center justify-center gap-2 shadow-sm min-w-[118px]">
-        <span class="w-2 h-2 rounded-full bg-[#FF9E6D]"></span>
-        <span id="di-text" class="text-[11px] font-medium tracking-tight text-white/95 whitespace-nowrap">디디다 · 첫 만남</span>
-      </div>
-
-      <div class="flex items-center gap-1.5 w-14 justify-end text-[#18191B]">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 18 12" fill="currentColor">
-          <rect x="1" y="8" width="2.5" height="4" rx="0.8"/>
-          <rect x="5" y="6" width="2.5" height="6" rx="0.8"/>
-          <rect x="9" y="3.5" width="2.5" height="8.5" rx="0.8"/>
-          <rect x="13" y="1" width="2.5" height="11" rx="0.8"/>
-        </svg>
-        <svg class="w-3.5 h-3.5" viewBox="0 0 16 12" fill="currentColor">
-          <path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-3.6-2.1a5.2 5.2 0 0 1 7.2 0 .9.9 0 0 1-1.26 1.28 3.4 3.4 0 0 0-4.68 0A.9.9 0 0 1 4.4 7.5zm-2.8-2.8a9.2 9.2 0 0 1 12.8 0 .9.9 0 0 1-1.26 1.28 7.4 7.4 0 0 0-10.28 0A.9.9 0 0 1 1.6 4.7z"/>
-        </svg>
-        <div class="w-[22px] h-[11px] rounded-[3.5px] border border-[#18191B]/40 p-[1.5px] flex items-center">
-          <div class="w-full h-full bg-[#18191B] rounded-[1.5px]"></div>
-        </div>
-      </div>
-    </header>
-
-    <!-- =====================================================================
+        <!-- =====================================================================
          iOS Top Navigation Bar (Header)
          ===================================================================== -->
-    <nav class="relative z-20 ios-glass-chrome border-b border-[#ECEEF0]/80 px-5 py-2.5 flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-full bg-[#FF9E6D] flex items-center justify-center didi-avatar-pulse shrink-0">
-          <span class="text-[13px] font-bold text-[#18191B]">디</span>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 class="text-[16px] font-bold tracking-[-0.02em] text-[#18191B]">디디다</h1>
-            <span id="nav-day-pill" class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-[#FFF3EC] text-[#18191B] shrink-0">일요일 밤</span>
-          </div>
-          <p class="text-[11px] text-[#686D76] leading-tight truncate">AI 페이스메이커 · 지우님과 함께 걷는 중</p>
-        </div>
-      </div>
-
-      <!-- Reset Button -->
-      <button onclick="resetStory()" class="ios-btn shrink-0 px-2.5 py-1.5 rounded-full bg-[#F8F9FA] border border-[#ECEEF0] text-[11px] font-semibold text-[#686D76] hover:text-[#18191B] flex items-center gap-1" title="처음부터 다시 보기">
-        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-        </svg>
-        <span>초기화</span>
-      </button>
-    </nav>
-
-    <!-- =====================================================================
-         TAB 1: 디디 채팅 (17-Step Chronological Chat + Authentic iOS Input Bar)
-         ===================================================================== -->
-    <section id="tab-view-chat" class="relative z-10 flex-1 flex flex-col overflow-hidden">
-      <!-- 3 Chapter Quick-Jump Pills -->
-      <div class="px-4 pt-2.5 pb-2 border-b border-[#ECEEF0]/70 bg-white/80 backdrop-blur-md shrink-0">
-        <div class="grid grid-cols-3 gap-1.5 bg-[#F8F9FA] p-1 rounded-[14px] border border-[#ECEEF0]">
-          <button onclick="jumpToChapter(1)" id="chap-pill-1" class="ios-btn py-1.5 px-2 rounded-[10px] text-[11px] font-semibold bg-white text-[#18191B] shadow-2xs truncate">
-            1. 일요일 온보딩
-          </button>
-          <button onclick="jumpToChapter(2)" id="chap-pill-2" class="ios-btn py-1.5 px-2 rounded-[10px] text-[11px] font-medium text-[#686D76] truncate">
-            2. 월요일 낮·조정
-          </button>
-          <button onclick="jumpToChapter(3)" id="chap-pill-3" class="ios-btn py-1.5 px-2 rounded-[10px] text-[11px] font-medium text-[#686D76] truncate">
-            3. 오후·저녁 회고
-          </button>
-        </div>
-      </div>
-
-      <!-- Scrollable Chat Message Feed -->
-      <div id="chat-feed" class="flex-1 ios-scroll px-4 pt-3.5 pb-5 space-y-3">
-        <!-- Populated step-by-step -->
-      </div>
-
-      <!-- Authentic iOS Chat Composer Input Bar (Send Button ↑ acts as Next Trigger) -->
-      <div class="px-3.5 pt-2 pb-[74px] ios-glass-chrome border-t border-[#ECEEF0]/90 shrink-0">
-        <div class="flex items-center justify-between px-1.5 pb-1.5">
-          <span id="step-progress-text" class="text-[10.5px] font-medium text-[#686D76] tabular-nums">메시지 1 / 17</span>
-          <span id="input-role-hint" class="text-[10.5px] font-semibold text-[#686D76]">전송 버튼(↑)을 눌러 대화 진행</span>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <!-- Left '+' Attachment Button -->
-          <button onclick="advanceStoryStep()" aria-label="첨부 및 다음 단계" class="ios-btn w-9 h-9 rounded-full bg-[#F8F9FA] border border-[#ECEEF0] flex items-center justify-center text-[#686D76] shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-            </svg>
-          </button>
-
-          <!-- Center Realistic iOS Text Field showing Next Message Preview -->
-          <div onclick="advanceStoryStep()" class="ios-btn flex-1 min-w-0 bg-[#F8F9FA] border border-[#ECEEF0] rounded-[20px] px-3.5 py-2 flex items-center justify-between gap-2">
-            <input
-              id="chat-preview-input"
-              type="text"
-              readonly
-              value="학습 자료 3장 사진 업로드하기..."
-              class="w-full bg-transparent text-[13px] text-[#18191B] font-medium focus:outline-none cursor-pointer truncate"
+        <nav
+          class="relative z-20 ios-glass-chrome border-b border-[#ECEEF0]/80 px-5 py-2.5 flex items-center justify-between shrink-0"
+        >
+          <!-- Wortmarke (orange), ersetzt Kreis-Avatar und Titel „디디다" -->
+          <div class="flex items-center min-w-0">
+            <img
+              src="img/Logo-full-orange.svg"
+              alt="디디다"
+              class="h-[24px] w-auto block select-none"
+              draggable="false"
             />
           </div>
 
-          <!-- Right Circular Pastel Orange Send Button ('↑') as Next Trigger -->
-          <button
-            id="chat-send-btn"
-            onclick="advanceStoryStep()"
-            aria-label="전송 (다음 메시지)"
-            class="ios-btn w-9 h-9 rounded-full bg-[#FF9E6D] hover:bg-[#F28852] text-[#18191B] flex items-center justify-center shadow-xs shrink-0"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </section>
+          <!-- Kapitel-Menü (⋮): Sprung zu Kapitel 1–3; Kapitel 1 setzt die Story zurück -->
+          <div class="relative shrink-0">
+            <button
+              id="chapter-menu-btn"
+              class="ios-btn w-9 h-9 rounded-full flex items-center justify-center text-[#18191B]"
+              aria-label="챕터 메뉴"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="5" r="1.9" />
+                <circle cx="12" cy="12" r="1.9" />
+                <circle cx="12" cy="19" r="1.9" />
+              </svg>
+            </button>
+            <div id="chapter-menu" class="chapter-menu hidden" role="menu">
+              <div class="chapter-menu-label flex items-center justify-between">
+                <span>챕터로 이동</span>
+                <span id="step-progress-text" class="tabular-nums"
+                  >메시지 1 / 17</span
+                >
+              </div>
+              <button
+                class="chapter-menu-item"
+                role="menuitem"
+                data-chapter="1"
+              >
+                <span>1. 일요일 온보딩</span
+                ><span class="chapter-check">✓</span>
+              </button>
+              <button
+                class="chapter-menu-item"
+                role="menuitem"
+                data-chapter="2"
+              >
+                <span>2. 월요일 낮·조정</span
+                ><span class="chapter-check">✓</span>
+              </button>
+              <button
+                class="chapter-menu-item"
+                role="menuitem"
+                data-chapter="3"
+              >
+                <span>3. 오후·저녁 회고</span
+                ><span class="chapter-check">✓</span>
+              </button>
+            </div>
+          </div>
+        </nav>
 
-    <!-- =====================================================================
+        <!-- =====================================================================
+         TAB 1: 디디 채팅 (17-Step Chronological Chat + Authentic iOS Input Bar)
+         ===================================================================== -->
+        <section
+          id="tab-view-chat"
+          class="relative z-10 flex-1 flex flex-col overflow-hidden"
+        >
+          <!-- Scrollable Chat Message Feed -->
+          <div
+            id="chat-feed"
+            class="flex-1 ios-scroll px-4 pt-3.5 pb-5 space-y-3"
+          >
+            <!-- Populated step-by-step -->
+          </div>
+
+          <!-- Authentic iOS Chat Composer Input Bar (Send Button ↑ acts as Next Trigger) -->
+          <div
+            class="px-3.5 pt-2 pb-[92px] ios-glass-chrome border-t border-[#ECEEF0]/90 shrink-0"
+          >
+            <div class="flex items-center gap-2">
+              <!-- Left '+' Attachment Button -->
+              <button
+                onclick="advanceStoryStep()"
+                aria-label="첨부 및 다음 단계"
+                class="ios-btn w-9 h-9 rounded-full bg-[#F8F9FA] border border-[#ECEEF0] flex items-center justify-center text-[#686D76] shrink-0"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 4v16m8-8H4"
+                  />
+                </svg>
+              </button>
+
+              <!-- Center Realistic iOS Text Field showing Next Message Preview -->
+              <div
+                onclick="advanceStoryStep()"
+                class="ios-btn flex-1 min-w-0 bg-[#F8F9FA] border border-[#ECEEF0] rounded-[20px] px-3.5 py-2 flex items-center justify-between gap-2"
+              >
+                <input
+                  id="chat-preview-input"
+                  type="text"
+                  readonly
+                  value="학습 자료 3장 사진 업로드하기..."
+                  class="w-full bg-transparent text-[13px] text-[#18191B] font-medium focus:outline-none cursor-pointer truncate"
+                />
+              </div>
+
+              <!-- Right Circular Pastel Orange Send Button ('↑') as Next Trigger -->
+              <button
+                id="chat-send-btn"
+                onclick="advanceStoryStep()"
+                aria-label="전송 (다음 메시지)"
+                class="ios-btn w-9 h-9 rounded-full bg-[#FF9E6D] hover:bg-[#F28852] text-[#18191B] flex items-center justify-center shadow-xs shrink-0"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 10l7-7m0 0l7 7m-7-7v18"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================================
          TAB 2: 주간 일정 (Clean Weekday Pills + 5-Item Scrollable Timeline Box)
          ===================================================================== -->
-    <section id="tab-view-schedule" class="hidden relative z-10 flex-1 ios-scroll px-5 pt-4 pb-24 space-y-3.5">
-      <!-- Weekday Selector Header & 7 Pills -->
-      <div class="ios-glass-card rounded-[22px] p-3.5 space-y-3">
-        <div class="flex items-center justify-between px-0.5">
-          <div>
-            <span class="text-[11px] font-semibold text-[#686D76]">주간 학습 캘린더 · 12월 2주차</span>
-            <h2 id="schedule-day-heading" class="text-[18px] font-bold tracking-[-0.02em] text-[#18191B]">월요일 일정 · 7개 항목</h2>
+        <section
+          id="tab-view-schedule"
+          class="hidden relative z-10 flex-1 ios-scroll px-5 pt-4 pb-24 space-y-3.5"
+        >
+          <!-- Weekday Selector Header & 7 Pills -->
+          <div class="ios-glass-card rounded-[22px] p-3.5 space-y-3">
+            <div class="flex items-center justify-between px-0.5">
+              <div>
+                <span class="text-[11px] font-semibold text-[#686D76]"
+                  >주간 학습 캘린더 · 12월 2주차</span
+                >
+                <h2
+                  id="schedule-day-heading"
+                  class="text-[18px] font-bold tracking-[-0.02em] text-[#18191B]"
+                >
+                  월요일 일정 · 7개 항목
+                </h2>
+              </div>
+              <span
+                id="schedule-mode-badge"
+                class="px-2.5 py-1 rounded-full bg-[#F8F9FA] border border-[#ECEEF0] text-[10.5px] font-semibold text-[#686D76]"
+              >
+                기본 루틴
+              </span>
+            </div>
+
+            <!-- 50/10 Afternoon Pattern Banner (Revealed after Step 17) -->
+            <div
+              id="fifty-ten-banner"
+              class="hidden ios-glass-accent rounded-[14px] px-3 py-2 flex items-center justify-between gap-2 animate-in"
+            >
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-[#FF9E6D] shrink-0"></span>
+                <span class="text-[11.5px] font-bold text-[#18191B] truncate"
+                  >50분 집중 + 10분 휴식 패턴 적용됨</span
+                >
+              </div>
+              <span class="text-[10px] font-semibold text-[#686D76] shrink-0"
+                >화~금 오후</span
+              >
+            </div>
+
+            <!-- 7 Rounded iOS Weekday Pills (월 ~ 일) -->
+            <div id="weekday-pills" class="grid grid-cols-7 gap-1.5">
+              <!-- Rendered by JS -->
+            </div>
           </div>
-          <span id="schedule-mode-badge" class="px-2.5 py-1 rounded-full bg-[#F8F9FA] border border-[#ECEEF0] text-[10.5px] font-semibold text-[#686D76]">
-            기본 루틴
-          </span>
-        </div>
 
-        <!-- 50/10 Afternoon Pattern Banner (Revealed after Step 17) -->
-        <div id="fifty-ten-banner" class="hidden ios-glass-accent rounded-[14px] px-3 py-2 flex items-center justify-between gap-2 animate-in">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2 h-2 rounded-full bg-[#FF9E6D] shrink-0"></span>
-            <span class="text-[11.5px] font-bold text-[#18191B] truncate">50분 집중 + 10분 휴식 패턴 적용됨</span>
+          <!-- Large Clean Timeline Box: Fixed Height for Max 5 Visible Items + Smooth Scroll -->
+          <div class="ios-glass-card rounded-[24px] p-4 flex flex-col">
+            <div
+              class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#ECEEF0]"
+            >
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#FF9E6D]"></span>
+                <span
+                  id="timeline-box-title"
+                  class="text-[14px] font-bold text-[#18191B]"
+                  >타임라인 상세</span
+                >
+              </div>
+              <span
+                id="scroll-hint-label"
+                class="text-[11px] font-medium text-[#686D76]"
+                >아래로 스크롤하여 더보기 ↕</span
+              >
+            </div>
+
+            <!-- Height = 368px -> Fits 5 rows (66px each + 9px gap) cleanly -->
+            <div
+              id="timeline-scroll-box"
+              class="ios-scroll space-y-[9px] pr-0.5"
+              style="height: 368px"
+            >
+              <!-- Rendered dynamically per selected weekday -->
+            </div>
           </div>
-          <span class="text-[10px] font-semibold text-[#686D76] shrink-0">화~금 오후</span>
-        </div>
+        </section>
 
-        <!-- 7 Rounded iOS Weekday Pills (월 ~ 일) -->
-        <div id="weekday-pills" class="grid grid-cols-7 gap-1.5">
-          <!-- Rendered by JS -->
-        </div>
-      </div>
-
-      <!-- Large Clean Timeline Box: Fixed Height for Max 5 Visible Items + Smooth Scroll -->
-      <div class="ios-glass-card rounded-[24px] p-4 flex flex-col">
-        <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#ECEEF0]">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-[#FF9E6D]"></span>
-            <span id="timeline-box-title" class="text-[14px] font-bold text-[#18191B]">타임라인 상세</span>
-          </div>
-          <span id="scroll-hint-label" class="text-[11px] font-medium text-[#686D76]">아래로 스크롤하여 더보기 ↕</span>
-        </div>
-
-        <!-- Height = 368px -> Fits 5 rows (66px each + 9px gap) cleanly -->
-        <div id="timeline-scroll-box" class="ios-scroll space-y-[9px] pr-0.5" style="height: 368px;">
-          <!-- Rendered dynamically per selected weekday -->
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
+        <!-- =====================================================================
          FULL-SCREEN PROACTIVE ALARM / TAKEOVER OVERLAY
          Triggers on Steps 10 (08:10), 13 (13:30), 14 (16:30), 15 (18:20), 16 (22:30)
          and re-opens whenever user taps a '디디 먼저 알림' card in chat!
          ===================================================================== -->
-    <div id="proactive-overlay" class="hidden absolute inset-0 z-30 bg-[#FFFFFF]/98 backdrop-blur-2xl flex flex-col justify-between pt-14 pb-8 px-6 takeover-enter">
-      <!-- Top Alarm Status -->
-      <div class="flex flex-col items-center text-center space-y-2.5 pt-1">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF3EC] border border-[#FF9E6D]/45">
-          <span class="w-2 h-2 rounded-full bg-[#FF9E6D]"></span>
-          <span id="takeover-badge" class="text-[11.5px] font-bold text-[#18191B] tracking-tight">디디 먼저 알림 · 08:10</span>
+        <div
+          id="proactive-overlay"
+          class="hidden absolute inset-0 z-30 bg-[#FFFFFF]/98 backdrop-blur-[120px] flex flex-col justify-between pt-14 pb-8 px-6 takeover-enter"
+        >
+          <!-- Alert-Layout (iOS-Stil), wird von renderAlertTakeover() befüllt -->
+          <div id="takeover-alert" class="takeover-alert"></div>
+
+          <!-- Top Alarm Status -->
+          <div class="flex flex-col items-center text-center space-y-2.5 pt-1">
+            <div
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF3EC] border border-[#FF9E6D]/45"
+            >
+              <span class="w-2 h-2 rounded-full bg-[#FF9E6D]"></span>
+              <span
+                id="takeover-badge"
+                class="text-[11.5px] font-bold text-[#18191B] tracking-tight"
+                >디디 먼저 알림</span
+              >
+            </div>
+
+            <div
+              class="w-14 h-14 rounded-full bg-[#FF9E6D] flex items-center justify-center alarm-halo my-1.5"
+            >
+              <span
+                id="takeover-icon"
+                class="text-[22px] font-bold text-[#18191B]"
+                >☀️</span
+              >
+            </div>
+
+            <p
+              id="takeover-time-big"
+              class="text-[36px] font-bold tracking-[-0.03em] text-[#18191B] tabular-nums leading-none"
+            >
+              08:10
+            </p>
+            <h2
+              id="takeover-title"
+              class="text-[21px] font-bold tracking-[-0.02em] text-[#18191B] leading-[1.35] max-w-[310px]"
+            >
+              좋은 아침이야, 지우야 ☀️
+            </h2>
+          </div>
+
+          <!-- Center Content Card with Generous 60% Whitespace -->
+          <div id="takeover-body" class="my-auto py-2">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Bottom Full-Width iOS Alarm Dismiss / Action Buttons -->
+          <div id="takeover-actions" class="space-y-2 pt-1">
+            <!-- Populated dynamically -->
+          </div>
         </div>
 
-        <div class="w-14 h-14 rounded-full bg-[#FF9E6D] flex items-center justify-center alarm-halo my-1.5">
-          <span id="takeover-icon" class="text-[22px] font-bold text-[#18191B]">☀️</span>
+        <!-- =====================================================================
+         iOS Bottom Glass Tab Bar (Exactly 2 Tabs: 디디 채팅 & 주간 일정)
+         ===================================================================== -->
+        <footer
+          class="absolute bottom-0 inset-x-0 z-20 ios-glass-chrome border-t border-[#ECEEF0]/90 pt-2 pb-2 px-8"
+        >
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Tab 1: 디디 채팅 -->
+            <button
+              onclick="switchMainTab('chat')"
+              id="main-tab-chat"
+              class="ios-btn flex flex-col items-center justify-center py-1 rounded-[14px] text-[#18191B]"
+            >
+              <div
+                id="main-tab-icon-chat"
+                class="w-10 h-6 rounded-full bg-[#FFF3EC] flex items-center justify-center mb-0.5 transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-[#18191B]"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+                  />
+                </svg>
+              </div>
+              <span class="text-[11px] font-semibold tracking-tight"
+                >디디 채팅</span
+              >
+            </button>
+
+            <!-- Tab 2: 주간 일정 -->
+            <button
+              onclick="switchMainTab('schedule')"
+              id="main-tab-schedule"
+              class="ios-btn flex flex-col items-center justify-center py-1 rounded-[14px] text-[#686D76] relative"
+            >
+              <div
+                id="main-tab-icon-schedule"
+                class="w-10 h-6 rounded-full flex items-center justify-center mb-0.5 transition-colors"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
+                </svg>
+              </div>
+              <span class="text-[11px] font-medium tracking-tight"
+                >주간 일정</span
+              >
+              <!-- Notification Dot when Calendar Updates -->
+              <span
+                id="schedule-tab-dot"
+                class="hidden absolute top-1 right-11 w-2 h-2 rounded-full bg-[#FF9E6D]"
+              ></span>
+            </button>
+          </div>
+
+          <!-- iOS Home Indicator -->
+          <button
+            id="home-indicator-btn"
+            class="home-indicator-btn"
+            aria-label="홈 화면으로"
+          >
+            <div
+              class="w-32 h-1 bg-[#18191B] rounded-full mx-auto opacity-85"
+            ></div>
+          </button>
+        </footer>
+
+        <!-- Splash: Lottie-Logo-Reveal (weißes Logo auf Orange), läuft einmal beim ersten Öffnen -->
+        <div id="splash" class="splash"><div id="splash-lottie" class="splash-lottie"></div></div>
+
+        <!-- Homescreen: Einstiegspunkt, Klick auf das Didida-Icon startet die Demo -->
+        <div id="home-screen" class="home-screen">
+          <button
+            id="didida-launcher"
+            class="home-hotspot"
+            aria-label="디디다 앱 열기"
+          ></button>
         </div>
-
-        <p id="takeover-time-big" class="text-[36px] font-bold tracking-[-0.03em] text-[#18191B] tabular-nums leading-none">
-          08:10
-        </p>
-        <h2 id="takeover-title" class="text-[21px] font-bold tracking-[-0.02em] text-[#18191B] leading-[1.35] max-w-[310px]">
-          좋은 아침이야, 지우야 ☀️
-        </h2>
-      </div>
-
-      <!-- Center Content Card with Generous 60% Whitespace -->
-      <div id="takeover-body" class="my-auto py-2">
-        <!-- Populated dynamically -->
-      </div>
-
-      <!-- Bottom Full-Width iOS Alarm Dismiss / Action Buttons -->
-      <div id="takeover-actions" class="space-y-2 pt-1">
-        <!-- Populated dynamically -->
+      </main>
+      <!-- Bezel liegt über allem (inkl. Dynamic Island) und blockiert Klicks -->
+      <img class="device-bezel" src="img/Bezel.png" alt="" draggable="false" />
+      <!-- Dynamic Island: liegt über dem Bezel exakt auf dessen Insel, zeigt Alerts / Live-Timer -->
+      <div id="island" class="island" aria-live="polite">
+        <div id="island-content" class="island-content"></div>
       </div>
     </div>
 
-    <!-- =====================================================================
-         iOS Bottom Glass Tab Bar (Exactly 2 Tabs: 디디 채팅 & 주간 일정)
-         ===================================================================== -->
-    <footer class="absolute bottom-0 inset-x-0 z-20 ios-glass-chrome border-t border-[#ECEEF0]/90 pt-2 pb-2 px-8">
-      <div class="grid grid-cols-2 gap-4">
-        <!-- Tab 1: 디디 채팅 -->
-        <button onclick="switchMainTab('chat')" id="main-tab-chat" class="ios-btn flex flex-col items-center justify-center py-1 rounded-[14px] text-[#18191B]">
-          <div id="main-tab-icon-chat" class="w-10 h-6 rounded-full bg-[#FFF3EC] flex items-center justify-center mb-0.5 transition-colors">
-            <svg class="w-4 h-4 text-[#18191B]" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
-            </svg>
-          </div>
-          <span class="text-[11px] font-semibold tracking-tight">디디 채팅</span>
-        </button>
-
-        <!-- Tab 2: 주간 일정 -->
-        <button onclick="switchMainTab('schedule')" id="main-tab-schedule" class="ios-btn flex flex-col items-center justify-center py-1 rounded-[14px] text-[#686D76] relative">
-          <div id="main-tab-icon-schedule" class="w-10 h-6 rounded-full flex items-center justify-center mb-0.5 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-            </svg>
-          </div>
-          <span class="text-[11px] font-medium tracking-tight">주간 일정</span>
-          <!-- Notification Dot when Calendar Updates -->
-          <span id="schedule-tab-dot" class="hidden absolute top-1 right-11 w-2 h-2 rounded-full bg-[#FF9E6D]"></span>
-        </button>
-      </div>
-
-      <!-- iOS Home Indicator -->
-      <div class="w-32 h-1 bg-[#18191B] rounded-full mx-auto mt-2 opacity-85"></div>
-    </footer>
-  </main>
-
-  <script src="js/app.js"></script>
-</body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/island.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/keys.js"></script>
+  </body>
 </html>
