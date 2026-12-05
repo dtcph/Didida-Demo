@@ -1,0 +1,196 @@
+    /* ==========================================================================
+       60-30-10 Design Tokens & Apple iOS HIG Glassmorphism System
+       ========================================================================== */
+    :root {
+      /* 60% Pure White & Off-White Whitespace */
+      --bg-canvas: #FFFFFF;
+      --bg-secondary: #F8F9FA;
+      --glass-surface: rgba(255, 255, 255, 0.78);
+      --glass-surface-strong: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(236, 238, 240, 0.94);
+      --hairline: #ECEEF0;
+
+      /* 30% Deep Anthracite & Neutral Grays */
+      --ink-primary: #18191B;
+      --ink-user-bubble: #232528;
+      --ink-secondary: #686D76;
+      --ink-muted: #A6ACB5;
+
+      /* 10% Warm Pastel Orange Accent */
+      --accent-primary: #FF9E6D;
+      --accent-hover: #F28852;
+      --accent-tint: #FFF3EC;
+      --accent-glow: rgba(255, 158, 109, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: #F4F5F7;
+      color: var(--ink-primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Realistic iPhone 16 Pro Viewport on Desktop, Fullscreen on Mobile */
+    .iphone-frame {
+      width: 100%;
+      max-width: 393px;
+      height: 100vh;
+      max-height: 852px;
+      background-color: var(--bg-canvas);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 480px) {
+      body {
+        padding: 20px 16px;
+        background: radial-gradient(circle at 50% 20%, #FFFFFF 0%, #ECEEF2 100%);
+      }
+      .iphone-frame {
+        height: 844px;
+        border-radius: 54px;
+        box-shadow:
+          0 0 0 11px #18191B,
+          0 0 0 13px #3A3D42,
+          0 28px 70px rgba(24, 25, 27, 0.18);
+      }
+    }
+
+    /* Subtle Ambient Light Orbs behind frosted glass (maintaining 60% white) */
+    .ambient-orb-1 {
+      position: absolute;
+      top: 68px;
+      right: -45px;
+      width: 195px;
+      height: 195px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 158, 109, 0.20) 0%, rgba(255, 255, 255, 0) 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-orb-2 {
+      position: absolute;
+      bottom: 135px;
+      left: -55px;
+      width: 215px;
+      height: 215px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 243, 236, 0.95) 0%, rgba(255, 255, 255, 0) 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* iOS Frosted Glass Surfaces */
+    .ios-glass-card {
+      background: var(--glass-surface);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 24px rgba(24, 25, 27, 0.04);
+    }
+
+    .ios-glass-chrome {
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+    }
+
+    .ios-glass-accent {
+      background: linear-gradient(145deg, rgba(255, 243, 236, 0.95), rgba(255, 255, 255, 0.90));
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 158, 109, 0.48);
+      box-shadow: 0 10px 26px rgba(255, 158, 109, 0.12);
+    }
+
+    /* Tactile Apple HIG Button Press */
+    .ios-btn {
+      transition: transform 0.20s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+    }
+    .ios-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Didi Avatar Gentle Pulse */
+    @keyframes didiPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 158, 109, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 158, 109, 0); }
+    }
+    .didi-avatar-pulse {
+      animation: didiPulse 2.8s infinite ease-in-out;
+    }
+
+    /* Fullscreen Proactive Alarm Halo */
+    @keyframes alarmHalo {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 158, 109, 0.38), 0 0 0 14px rgba(255, 243, 236, 0.88);
+      }
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 0 14px rgba(255, 158, 109, 0), 0 0 0 26px rgba(255, 243, 236, 0);
+      }
+    }
+    .alarm-halo {
+      animation: alarmHalo 2.4s infinite ease-in-out;
+    }
+
+    /* Document Scan Beam */
+    @keyframes scanSweep {
+      0% { transform: translateY(-100%); opacity: 0; }
+      30% { opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translateY(230%); opacity: 0; }
+    }
+    .scan-beam {
+      animation: scanSweep 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Smooth Spring Entrance */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes takeoverIn {
+      from { opacity: 0; transform: translateY(26px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .takeover-enter {
+      animation: takeoverIn 0.40s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hide Scrollbar cleanly like iOS */
+    .ios-scroll {
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .ios-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dynamic-island {
+      transition: all 0.40s cubic-bezier(0.22, 1, 0.36, 1);
+    }
