@@ -1,3 +1,7 @@
 # lokale Beispiele, nicht auf git
 sample-imgs/
 .DS_Store
+# lokale Sprechtexte für Didi (TTS), nicht auf git
+didi-sprechtexte.txt
+# Original-Audiodateien (lang), nur lokal
+audio/long/

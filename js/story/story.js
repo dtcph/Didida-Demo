@@ -26,14 +26,21 @@ const Story = {
     if (step.type === "proactive-takeover") return;
     const hint = step.nextRoleHint || "";
     if (!hint.startsWith("디디 응답") && !hint.startsWith("디디 질문")) return;
-    this.autoTimer = setTimeout(() => {
+    const go = () => {
       this.autoTimer = null;
       if (State.stepIndex === idx) this.advance();
+    };
+    this.autoTimer = setTimeout(() => {
+      this.autoTimer = null;
+      // Läuft noch Sprachausgabe, erst nach deren Ende (plus Pause) weiter
+      if (Voice.isPlaying()) Voice.onEnd(() => (this.autoTimer = setTimeout(go, this.AUTO_ADVANCE_DELAY_MS)));
+      else go();
     }, extraDelay + this.AUTO_ADVANCE_DELAY_MS);
   },
 
   // ---------- Navigation ----------
   reset() {
+    Voice.stop();
     this.cancelAutoAdvance();
     Composer.clear();
     State.resetStory();
@@ -116,6 +123,7 @@ const Story = {
   // Chat bis zum Zielschritt neu aufbauen (frühere Schritte sofort, Ziel animiert).
   // stayHere: kein automatisches Weiterlaufen (für „Zurück“)
   jumpToStep(idx, stayHere = false) {
+    Voice.stop();
     this.cancelAutoAdvance();
     WalkTimer.stop();
     Island.reset();
@@ -141,6 +149,7 @@ const Story = {
   render(idx, instant, voice = false) {
     const step = Data.step(idx);
     if (!step) return;
+    Voice.stop(); // vorherige Sprachausgabe beenden
 
     Dom.byId("ios-clock").textContent = step.clock;
 

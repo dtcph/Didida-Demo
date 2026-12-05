@@ -99,9 +99,10 @@ const ChatFeed = {
     if (step.divider) this.appendDivider(step.divider, instant);
 
     const didi = (text, bubble, delay = 0) =>
-      this.withIndicator("didi", instant, delay, () =>
-        this.appendDidi(text, step.clock, { bubble, chips: step.chips }, instant),
-      );
+      this.withIndicator("didi", instant, delay, () => {
+        this.appendDidi(text, step.clock, { bubble, chips: step.chips }, instant);
+        if (!instant) Voice.play(step.audio); // Sprachausgabe, sobald die Nachricht erscheint
+      });
     const user = (text, delay = 0) => {
       // Sprachnachricht (Mikrofon): kein Indikator, die Nachricht erscheint direkt und wird getippt
       const end = this.withIndicator("user", instant || voice, delay, () => this.appendUser(text, step.clock, instant, voice));

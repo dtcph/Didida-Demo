@@ -1,6 +1,7 @@
 [
   {
     "num": 1,
+    "audio": ["audio/step-01.mp3"],
     "chapter": 1,
     "clock": "22:05",
     "dayPill": "일요일 밤",
@@ -24,6 +25,7 @@
   },
   {
     "num": 3,
+    "audio": ["audio/step-02.mp3"],
     "chapter": 1,
     "clock": "22:06",
     "dayPill": "일요일 밤",
@@ -36,6 +38,7 @@
   },
   {
     "num": 4,
+    "audio": ["audio/step-03.mp3"],
     "chapter": 1,
     "clock": "22:13",
     "dayPill": "일요일 밤",
@@ -59,6 +62,7 @@
   },
   {
     "num": 6,
+    "audio": ["audio/step-04.mp3"],
     "chapter": 1,
     "clock": "22:14",
     "dayPill": "일요일 밤",
@@ -71,6 +75,7 @@
   },
   {
     "num": 7,
+    "audio": ["audio/step-05.mp3"],
     "chapter": 1,
     "clock": "22:18",
     "dayPill": "일요일 밤",
@@ -94,6 +99,7 @@
   },
   {
     "num": 9,
+    "audio": ["audio/step-06.mp3"],
     "chapter": 1,
     "clock": "22:19",
     "dayPill": "일요일 밤",
@@ -106,6 +112,7 @@
   },
   {
     "num": 10,
+    "audio": ["audio/step-07.mp3"],
     "chapter": 2,
     "clock": "08:10",
     "dayPill": "월요일 오전",
@@ -178,6 +185,7 @@
   },
   {
     "num": 12,
+    "audio": ["audio/step-08.mp3", "audio/step-09.mp3"],
     "chapter": 2,
     "clock": "12:31",
     "dayPill": "월요일 점심",
@@ -194,6 +202,7 @@
   },
   {
     "num": 13,
+    "audio": ["audio/step-10.mp3"],
     "chapter": 3,
     "clock": "13:30",
     "dayPill": "월요일 오후",
@@ -217,6 +226,7 @@
   },
   {
     "num": 14,
+    "audio": ["audio/step-11.mp3"],
     "chapter": 3,
     "clock": "16:30",
     "dayPill": "월요일 오후",
@@ -241,6 +251,7 @@
   },
   {
     "num": 15,
+    "audio": ["audio/step-12.mp3"],
     "chapter": 3,
     "clock": "18:20",
     "dayPill": "월요일 저녁",
@@ -264,6 +275,7 @@
   },
   {
     "num": 16,
+    "audio": ["audio/step-13.mp3"],
     "chapter": 3,
     "clock": "22:30",
     "dayPill": "월요일 밤",
@@ -286,6 +298,7 @@
   },
   {
     "num": 17,
+    "audio": ["audio/step-14.mp3"],
     "chapter": 3,
     "clock": "22:31",
     "dayPill": "월요일 밤",

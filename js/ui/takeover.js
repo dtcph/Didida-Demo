@@ -53,6 +53,7 @@ const Takeover = {
 
     this.overlay().classList.remove("hidden");
     Island.clearAlerts(); // beim Vollbild-Alarm keine Insel-Alerts
+    if (!replay) Voice.play(step.audio); // Sprachausgabe beim Erscheinen des Alarms
   },
 
   renderAlert(t) {
@@ -93,6 +94,7 @@ const Takeover = {
 
   dismiss(wasSnoozed) {
     const stepIdx = this.stepIdx;
+    Voice.stop();
     this.overlay().classList.add("hidden");
     this.stepIdx = null;
     if (this.replay || stepIdx === null) return;
@@ -105,6 +107,7 @@ const Takeover = {
   },
 
   close() {
+    Voice.stop();
     this.overlay().classList.add("hidden");
     this.stepIdx = null;
   },
