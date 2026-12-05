@@ -76,7 +76,7 @@
   padding-right: 0.875rem;
   padding-top: 0.625rem;
   padding-bottom: 0.625rem;
-  background: var(--bg-secondary);
+  background: var(--accent-tint);
 }
 .didi-bubble > :not([hidden]) ~ :not([hidden]) {
   margin-top: 0.375rem;
@@ -169,25 +169,52 @@
   border-radius: 20px;
   padding: 0.875rem;
 }
-.scan-card > :not([hidden]) ~ :not([hidden]) {
+/* .scan-card > :not([hidden]) ~ :not([hidden]) {
   margin-top: 0.5rem;
   margin-bottom: 0;
-}
+} */
 
-.scan-beam-bar {
-  pointer-events: none;
-  position: absolute;
-  left: 0px;
-  right: 0px;
-  top: 0px;
-  z-index: 20;
-  height: 3rem;
+/* Während des Scans: Verlauf Akzentorange → Weiß, rotiert einmal um 360° (Dauer = DocScan.DURATION_MS).
+   Ohne .is-scanning hat die Karte keinen Hintergrund. */
+@property --scan-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+/* 0 = Verlauf unsichtbar, 1 = voll sichtbar (Ein-/Ausblenden in scanGradientSpin) */
+@property --scan-fade {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.scan-card.is-scanning {
   background-image: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(255, 158, 109, 0.35),
-    transparent
+    var(--scan-angle),
+    color-mix(
+      in srgb,
+      var(--accent-primary) calc(70% * var(--scan-fade)),
+      transparent
+    ),
+    color-mix(in srgb, #ffffff calc(100% * var(--scan-fade)), transparent)
   );
+  animation: scanGradientSpin var(--scan-duration, 900ms) linear 1 forwards;
+}
+/* Einblenden 0 → 25 %, voll sichtbar bis 75 %, Ausblenden 75 → 100 %; Drehung läuft linear durch */
+@keyframes scanGradientSpin {
+  0% {
+    --scan-angle: 0deg;
+    --scan-fade: 0;
+  }
+  25% {
+    --scan-fade: 1;
+  }
+  75% {
+    --scan-fade: 1;
+  }
+  100% {
+    --scan-angle: 360deg;
+    --scan-fade: 0;
+  }
 }
 
 .scan-card-head {
@@ -225,9 +252,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: 11px;
+  /* border-radius: 11px;
   border-width: 1px;
-  border-color: var(--hairline);
+  border-color: var(--hairline); */
   background-color: var(--bg-secondary);
   padding: 0.5rem;
 }
@@ -241,7 +268,7 @@
 
 .scan-doc-pill.is-done {
   border-radius: 9999px;
-  background-color: var(--accent-tint);
+  background-color: var(--bg-primary);
   padding-left: 0.5rem;
   padding-right: 0.5rem;
   padding-top: 0.125rem;
@@ -257,12 +284,13 @@
   padding-bottom: 0.625rem;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: var(--bg-canvas); /* weiß auf Akzent-Orange */
 }
 
 /* ---------- Alarm-Karte im Verlauf („디디 먼저 알림“, klickbar) ---------- */
 .alarm-card {
   text-align: left;
+  background-color: var(--accent-glow);
 }
 
 .alarm-card-head {

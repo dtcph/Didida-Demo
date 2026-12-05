@@ -20,20 +20,23 @@ const DocScan = {
     if (State.docsScanned) return;
     State.docsScanned = true;
 
-    const beam = Dom.byId("scan-beam-bar");
     const btn = Dom.byId("inline-scan-btn");
     if (btn) {
       btn.disabled = true;
       btn.textContent = btn.dataset.busy;
     }
-    if (beam) {
-      beam.classList.remove("hidden");
-      beam.classList.add("scan-beam");
+    // Karte bekommt während des Scans den rotierenden Verlauf (siehe .scan-card.is-scanning)
+    const card = btn ? btn.closest(".scan-card") : null;
+    if (card) {
+      card.style.setProperty("--scan-duration", this.DURATION_MS + "ms");
+      card.classList.add("is-scanning");
     }
 
     setTimeout(() => {
-      const card = beam ? beam.closest(".scan-card") : null;
-      if (card) this.applyState(card, true);
+      if (card) {
+        card.classList.remove("is-scanning");
+        this.applyState(card, true);
+      }
       // weiter zu Schritt 3 (Scan-Ergebnis)
       State.stepIndex = 2;
       Story.render(2, false);

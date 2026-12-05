@@ -154,19 +154,7 @@
                 aria-label="전송 (다음 메시지)"
                 class="composer-send ios-btn"
               >
-                <svg
-                  class="icon"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.6"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M5 10l7-7m0 0l7 7m-7-7v18"
-                  />
-                </svg>
+                <span class="composer-send-icon"></span>
               </button>
             </div>
           </div>
@@ -179,9 +167,9 @@
           <div class="schedule-head-card ios-glass-card">
             <div class="schedule-head">
               <div>
-                <span class="schedule-kicker"
+                <!-- <span class="schedule-kicker"
                   >주간 학습 캘린더 · 12월 2주차</span
-                >
+                > -->
                 <h2 id="schedule-day-heading" class="schedule-day-heading">
                   월요일 일정 · 7개 항목
                 </h2>
@@ -193,20 +181,6 @@
               >
             </div>
 
-            <!-- Banner, sobald das 50/10-Muster aktiv ist (ab Schritt 17) -->
-            <div
-              id="fifty-ten-banner"
-              class="fifty-ten-banner ios-glass-accent animate-in hidden"
-            >
-              <div class="fifty-ten-banner-main">
-                <span class="fifty-ten-banner-dot"></span>
-                <span class="fifty-ten-banner-text"
-                  >50분 집중 + 10분 휴식 패턴 적용됨</span
-                >
-              </div>
-              <span class="fifty-ten-banner-note">화~금 오후</span>
-            </div>
-
             <!-- Wochentage 월 ~ 일 (aus Template „tpl-weekday-pill“) -->
             <div id="weekday-pills" class="weekday-pills"></div>
           </div>
@@ -214,7 +188,7 @@
           <div class="timeline-box ios-glass-card">
             <div class="timeline-box-head">
               <div class="timeline-box-title-wrap">
-                <span class="timeline-box-dot"></span>
+                <!-- <span class="timeline-box-dot"></span> -->
                 <span id="timeline-box-title" class="timeline-box-title"
                   >타임라인 상세</span
                 >
@@ -419,7 +393,6 @@
     <!-- Scan-Karte (Schritt 2). Texte für „vorher/nachher“ stehen in data-Attributen -->
     <template id="tpl-scan-card">
       <div class="scan-card ios-glass-card">
-        <div id="scan-beam-bar" class="scan-beam-bar hidden"></div>
         <div class="scan-card-head">
           <span class="scan-card-title">내 학습 자료 사진 (3장)</span>
           <span
@@ -484,7 +457,6 @@
           class="alarm-card didi-bubble didi-bubble--wide ios-btn ios-glass-accent"
         >
           <div class="alarm-card-head">
-            <span class="alarm-card-badge">디디 먼저 알림</span>
             <span class="alarm-card-time" data-slot="time"></span>
           </div>
           <p class="alarm-card-title" data-slot="title"></p>
@@ -503,7 +475,6 @@
       <button data-action="weekday" class="weekday-pill ios-btn">
         <span class="weekday-pill-day" data-slot="day"></span>
         <span class="weekday-pill-date" data-slot="date"></span>
-        <span class="weekday-pill-dot"></span>
       </button>
     </template>
 

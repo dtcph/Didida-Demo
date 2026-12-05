@@ -35,6 +35,7 @@ const Story = {
   // ---------- Navigation ----------
   reset() {
     this.cancelAutoAdvance();
+    Composer.clear();
     State.resetStory();
     Takeover.stepIdx = null;
     WalkTimer.reset();
@@ -62,11 +63,24 @@ const Story = {
       DocScan.run();
       return;
     }
+    if (Composer.isTyping()) return; // Jiwoo tippt gerade
     if (State.stepIndex < this.count() - 1) {
-      WalkTimer.stop(); // Story geht weiter → Spaziertimer endet
-      State.stepIndex += 1;
-      this.render(State.stepIndex, false);
+      // Nächster Schritt ist Jiwoos Nachricht: erst in der Eingabeleiste tippen, dann abschicken
+      if ((step.nextRoleHint || "").startsWith("지우") && step.nextPreview) {
+        const idx = State.stepIndex;
+        Composer.typeAndSend(step.nextPreview, () => {
+          if (State.stepIndex === idx) this.goNext();
+        });
+        return;
+      }
+      this.goNext();
     }
+  },
+
+  goNext() {
+    WalkTimer.stop(); // Story geht weiter → Spaziertimer endet
+    State.stepIndex += 1;
+    this.render(State.stepIndex, false);
   },
 
   // einen Schritt zurück (Pfeiltaste ←)
@@ -118,9 +132,8 @@ const Story = {
     ChapterMenu.markActive(step.chapter);
     ChapterMenu.setProgress(step.num, this.count());
 
-    // Eingabeleiste: nur wenn als Nächstes Jiwoo sendet
-    const nextIsJiwoo = (step.nextRoleHint || "").startsWith("지우");
-    Composer.showPreview(nextIsJiwoo ? step.nextPreview : "", instant);
+    // Eingabeleiste bleibt leer; Jiwoos Text wird erst beim Klick getippt (siehe advance)
+    Composer.clear();
 
     // Schritt 12: Planänderung
     if (step.type === "didi-reschedule") {

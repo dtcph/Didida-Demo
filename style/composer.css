@@ -74,9 +74,13 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background-color: var(--accent-primary);
-  color: var(--ink-primary);
+  background-color: var(--accent-pulse); /* pulsierendes Orange */
 }
-.composer-send:hover {
-  background-color: var(--accent-hover);
+/* Mikrofon: Mic.svg als Maske, weiß gefüllt */
+.composer-send-icon {
+  height: 1.125rem; /* Mic.svg hat 17 × 25 */
+  width: 0.765rem;
+  background-color: #ffffff;
+  -webkit-mask: url("../img/Mic.svg") center / contain no-repeat;
+  mask: url("../img/Mic.svg") center / contain no-repeat;
 }

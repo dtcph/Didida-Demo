@@ -68,7 +68,8 @@ Design-Specs stehen in `didida_doku.md` (Quelle der Wahrheit für Inhalte).
   „취소" wirkt wie der Haupt-Button; hat ein Alarm `secondaryBtn` (16:30 „미루기"), ersetzt es „취소" und schiebt auf.
 - Auto-Advance (`Story.AUTO_ADVANCE_DELAY_MS = 500`): Didis Nachrichten laufen von selbst nach; gewartet wird bei
   Jiwoo-Nachrichten, Alarmen und dem Scan. Entscheidend ist `nextRoleHint`: „디디 응답/질문" = automatisch.
-- Eingabeleiste: Vorschau nur, wenn als Nächstes Jiwoo sendet (Typewriter, `Composer`).
+- Eingabeleiste bleibt leer. Klick/→ vor einer Jiwoo-Nachricht: `Composer.typeAndSend` tippt `nextPreview` per Typewriter
+  und schickt danach automatisch ab (`Story.goNext`); während des Tippens werden weitere Klicks ignoriert.
 - Kapitel: 1 „일요일 온보딩", 2 „월요일 낮·조정", 3 „오후·저녁 회고" (⋮-Menü).
 - Sync Chat → Wochenplan: nach Schritt 12 wandert `21:00 오답 복습` von Mo auf Mi; nach Schritt 17 gilt für Di–Fr
   nachmittags 50/10. Spaziertimer endet, sobald die Story weitergeht.
