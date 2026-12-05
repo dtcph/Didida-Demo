@@ -18,7 +18,7 @@ const Story = {
     this.autoTimer = null;
   },
 
-  scheduleAutoAdvance(idx) {
+  scheduleAutoAdvance(idx, extraDelay = 0) {
     this.cancelAutoAdvance();
     const step = Data.step(idx);
     if (!step || step.isFinalStep) return;
@@ -29,7 +29,7 @@ const Story = {
     this.autoTimer = setTimeout(() => {
       this.autoTimer = null;
       if (State.stepIndex === idx) this.advance();
-    }, this.AUTO_ADVANCE_DELAY_MS);
+    }, extraDelay + this.AUTO_ADVANCE_DELAY_MS);
   },
 
   // ---------- Navigation ----------
@@ -47,10 +47,28 @@ const Story = {
     Schedule.render();
   },
 
-  // einen Schritt weiter (Senden-Button, Pfeiltaste →)
-  advance() {
+  // Braucht dieser Schritt den Datei-Upload (Büroklammer/＋-Button)? Das ist der Fall, solange
+  // als Nächstes die Scan-Karte kommt (Schritt 1) oder sie noch nicht gescannt wurde (Schritt 2).
+  needsUpload(step) {
+    if (!step) return false;
+    if (step.type === "scan-card" && !State.docsScanned) return true;
+    const next = Data.step(State.stepIndex + 1);
+    return !!next && next.type === "scan-card";
+  },
+
+  // einen Schritt weiter. via = woher der Klick kommt:
+  //   "field"  Eingabefeld → Jiwoos Text wird getippt und abgeschickt
+  //   "mic"    Mikrofon    → Jiwoos Nachricht erscheint direkt im Chat (wie eine Sprachnachricht)
+  //   "attach" ＋-Button   → Datei-Upload (einziger Weg für Upload und Scan, neben den Pfeiltasten)
+  //   ohne     Pfeiltaste → (bestätigt auch einen offenen Alarm), Verhalten wie „field“
+  advance(via) {
     this.cancelAutoAdvance();
     const step = Data.step(State.stepIndex);
+
+    // Upload/Scan: nur über ＋-Button (oder Pfeiltaste); ＋ tut sonst nichts
+    const upload = this.needsUpload(step);
+    if (via === "attach" && !upload) return;
+    if ((via === "field" || via === "mic") && upload) return;
 
     // letzter Schritt: Wochenplan am Dienstag öffnen (50/10-Muster zeigen)
     if (step && step.isFinalStep) {
@@ -63,24 +81,26 @@ const Story = {
       DocScan.run();
       return;
     }
-    if (Composer.isTyping()) return; // Jiwoo tippt gerade
+    if (Composer.isTyping() || ChatFeed.isTyping()) return; // Jiwoo tippt gerade
     if (State.stepIndex < this.count() - 1) {
-      // Nächster Schritt ist Jiwoos Nachricht: erst in der Eingabeleiste tippen, dann abschicken
-      if ((step.nextRoleHint || "").startsWith("지우") && step.nextPreview) {
+      // Nächster Schritt ist Jiwoos Nachricht: im Feld tippen, dann abschicken
+      // (nicht bei Mikrofon und Upload: dort erscheint die Nachricht direkt)
+      if (via !== "mic" && via !== "attach" && (step.nextRoleHint || "").startsWith("지우") && step.nextPreview) {
         const idx = State.stepIndex;
         Composer.typeAndSend(step.nextPreview, () => {
           if (State.stepIndex === idx) this.goNext();
         });
         return;
       }
-      this.goNext();
+      this.goNext(via === "mic");
     }
   },
 
-  goNext() {
+  // voice: Jiwoos Nachricht wird direkt in der Chat-Bubble getippt (Mikrofon)
+  goNext(voice = false) {
     WalkTimer.stop(); // Story geht weiter → Spaziertimer endet
     State.stepIndex += 1;
-    this.render(State.stepIndex, false);
+    this.render(State.stepIndex, false, voice);
   },
 
   // einen Schritt zurück (Pfeiltaste ←)
@@ -118,7 +138,7 @@ const Story = {
   },
 
   // ---------- einen Schritt darstellen ----------
-  render(idx, instant) {
+  render(idx, instant, voice = false) {
     const step = Data.step(idx);
     if (!step) return;
 
@@ -148,9 +168,10 @@ const Story = {
       Schedule.render();
     }
 
+    let typingMs = 0;
     if (step.type === "proactive-takeover") Takeover.open(idx, false);
-    else ChatFeed.appendStep(idx, instant);
+    else typingMs = ChatFeed.appendStep(idx, instant, false, voice);
 
-    if (!instant) this.scheduleAutoAdvance(idx);
+    if (!instant) this.scheduleAutoAdvance(idx, typingMs);
   },
 };

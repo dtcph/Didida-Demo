@@ -154,12 +154,45 @@
   line-height: 1.52;
 }
 
+/* Sprachnachricht (Mikrofon): Text läuft per Typewriter ein, rechtsbündig */
+.user-row--voice .user-bubble-text {
+  text-align: right;
+}
+
 .user-bubble-time {
   display: block;
   text-align: right;
   font-size: 10px;
   font-variant-numeric: tabular-nums;
   color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Tipp-Indikator (Lottie, vor jeder Nachricht) ---------- */
+.typing-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+.typing-row--user {
+  justify-content: flex-end;
+}
+.typing-row--user .typing-avatar {
+  display: none;
+}
+
+.typing-bubble {
+  /* kein Hintergrund, nur die Punkte; Padding bleibt, damit nichts springt, wenn die Nachricht kommt */
+  padding: 0.625rem 0.875rem;
+}
+
+/* Lottie wird auf die drei Punkte zugeschnitten (viewBoxSize in ChatFeed.showIndicator) */
+.typing-lottie {
+  height: 1.736rem; /* 72 : 50 wie die viewBox */
+  width: 2.5rem;
+  overflow: visible;
+}
+.typing-lottie svg {
+  overflow: visible;
 }
 
 /* ---------- Scan-Karte (Schritt 2: 3 Fotos) ---------- */

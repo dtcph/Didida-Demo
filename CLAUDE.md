@@ -38,6 +38,8 @@ Design-Specs stehen in `didida_doku.md` (Quelle der Wahrheit für Inhalte).
   - `input/keys.js` `Keys` (Pfeiltasten) · `main.js` (Start + `Actions`)
 - `js/json/story.json` – die 17 Storyboard-Schritte (Texte, Alarme inkl. `bodyHtml`, `chips`, `diText`/`diPriority`).
 - `js/json/schedules.json` – Wochenpläne (`base`, `fiftyTen`), Datumsangaben (`dates`), Texte im Wochenplan (`labels`).
+- `js/lottie/typing-indicator.json` – Tipp-Indikator (drei Punkte, aus `Chat typing indicator.lottie` entpackt): erscheint vor jeder
+  Chat-Nachricht (Didi links, Jiwoo rechts, bei Jiwoo nur per Textfeld, nicht per Mikrofon; `ChatFeed.showIndicator`, Dauer `ChatFeed.INDICATOR_MS`), Template `tpl-typing-indicator`.
 - `js/lottie/logo-reveal.json` – Lottie-Animation (weißes Logo, 30 fps), läuft beim ersten Öffnen einmal auf Orange (`#splash`).
 - `img/Bezel.png` – iPhone-Rahmen (450x920, transparent, inkl. Dynamic Island), liegt per `.device-bezel`
   (z-index 200, `pointer-events:none`) über allem; Bildschirm = `.iphone-frame` in der Aussparung
@@ -68,8 +70,10 @@ Design-Specs stehen in `didida_doku.md` (Quelle der Wahrheit für Inhalte).
   „취소" wirkt wie der Haupt-Button; hat ein Alarm `secondaryBtn` (16:30 „미루기"), ersetzt es „취소" und schiebt auf.
 - Auto-Advance (`Story.AUTO_ADVANCE_DELAY_MS = 500`): Didis Nachrichten laufen von selbst nach; gewartet wird bei
   Jiwoo-Nachrichten, Alarmen und dem Scan. Entscheidend ist `nextRoleHint`: „디디 응답/질문" = automatisch.
-- Eingabeleiste bleibt leer. Klick/→ vor einer Jiwoo-Nachricht: `Composer.typeAndSend` tippt `nextPreview` per Typewriter
-  und schickt danach automatisch ab (`Story.goNext`); während des Tippens werden weitere Klicks ignoriert.
+- Eingabeleiste (`Actions` in `js/main.js` → `Story.advance(via)`): **＋** (`attach`) = Datei-Upload, einziger Weg zu Schritt 1/Scan
+  (Feld und Mikrofon tun dort nichts, ＋ sonst auch nichts); **Textfeld** (`advance`) = `Composer.typeAndSend` tippt `nextPreview`
+  per Typewriter und schickt dann ab; **Mikrofon** (`mic`) = Jiwoos Nachricht erscheint direkt im Chat (Sprachnachricht, kein Tippen).
+  Die Leiste bleibt sonst leer; während des Tippens werden weitere Klicks ignoriert. Pfeiltaste → verhält sich wie das Textfeld.
 - Kapitel: 1 „일요일 온보딩", 2 „월요일 낮·조정", 3 „오후·저녁 회고" (⋮-Menü).
 - Sync Chat → Wochenplan: nach Schritt 12 wandert `21:00 오답 복습` von Mo auf Mi; nach Schritt 17 gilt für Di–Fr
   nachmittags 50/10. Spaziertimer endet, sobald die Story weitergeht.

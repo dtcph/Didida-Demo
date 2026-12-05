@@ -4,7 +4,9 @@
    was beim Klick passiert.
    ========================================================================== */
 const Actions = {
-  advance: () => Story.advance(),
+  advance: () => Story.advance("field"), // Eingabefeld
+  mic: () => Story.advance("mic"), // Mikrofon
+  attach: () => Story.advance("attach"), // ＋ (Datei-Upload)
   tab: (el) => Tabs.show(el.dataset.tab),
   scan: () => DocScan.run(),
   "replay-takeover": (el) => Takeover.open(Number(el.dataset.step), true),

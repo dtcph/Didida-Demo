@@ -118,12 +118,12 @@
           <!-- Verlauf (wird Schritt für Schritt aus den Templates unten befüllt) -->
           <div id="chat-feed" class="chat-feed ios-scroll"></div>
 
-          <!-- Eingabeleiste: +, Textfeld und Senden (↑) gehen alle einen Schritt weiter -->
+          <!-- Eingabeleiste: ＋ = Datei-Upload, Textfeld = getippte Nachricht, Mikrofon = Nachricht direkt senden -->
           <div class="composer ios-glass-chrome">
             <div class="composer-row">
               <button
-                data-action="advance"
-                aria-label="첨부 및 다음 단계"
+                data-action="attach"
+                aria-label="사진 첨부"
                 class="composer-attach ios-btn"
               >
                 <svg
@@ -153,8 +153,8 @@
 
               <button
                 id="chat-send-btn"
-                data-action="advance"
-                aria-label="전송 (다음 메시지)"
+                data-action="mic"
+                aria-label="음성 메시지 (다음 메시지)"
                 class="composer-send ios-btn"
               >
                 <span class="composer-send-icon"></span>
@@ -374,6 +374,22 @@
           <p class="didi-bubble-text" data-html="text"></p>
           <div class="chip-row" data-part="chips"></div>
           <span class="didi-bubble-time" data-slot="clock"></span>
+        </div>
+      </div>
+    </template>
+
+    <!-- Tipp-Indikator (Lottie) vor jeder Nachricht; .typing-row--didi mit Avatar links, .typing-row--user rechts -->
+    <template id="tpl-typing-indicator">
+      <div class="typing-row">
+        <div class="didi-avatar typing-avatar">
+          <img
+            src="img/Logo.svg"
+            alt="디디다"
+            class="didi-logo didi-avatar-logo"
+          />
+        </div>
+        <div class="typing-bubble">
+          <div class="typing-lottie"></div>
         </div>
       </div>
     </template>
