@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Eingabeleiste unten im Chat (+, Textfeld, Senden ↑)
+   ========================================================================== */
+
+.composer {
+  flex-shrink: 0;
+  border-top-width: 1px;
+  border-color: rgba(236, 238, 240, 0.9);
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+  padding-bottom: 92px;
+  padding-top: 0.5rem;
+}
+
+.composer-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.composer-attach {
+  display: flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: var(--hairline);
+  background-color: var(--bg-secondary);
+  color: var(--ink-secondary);
+}
+
+.composer-field {
+  display: flex;
+  min-width: 0px;
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-radius: 20px;
+  border-width: 1px;
+  border-color: var(--hairline);
+  background-color: var(--bg-secondary);
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Vorschau von Jiwoos nächster Nachricht (Typewriter) */
+.composer-input {
+  width: 100%;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background-color: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+.composer-input:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.composer-send {
+  display: flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+  color: var(--ink-primary);
+}
+.composer-send:hover {
+  background-color: var(--accent-hover);
+}

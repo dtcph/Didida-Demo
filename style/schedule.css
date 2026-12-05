@@ -1,0 +1,395 @@
+/* ==========================================================================
+   Wochenplan-Tab: Kopfkarte, Wochentage, Timeline
+   ========================================================================== */
+
+.schedule-view {
+  position: relative;
+  z-index: 10;
+  flex: 1 1 0%;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  padding-bottom: 6rem;
+  padding-top: 1rem;
+}
+.schedule-view > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.875rem;
+  margin-bottom: 0;
+}
+
+/* ---------- Kopfkarte ---------- */
+.schedule-head-card {
+  border-radius: 22px;
+  padding: 0.875rem;
+}
+.schedule-head-card > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+.schedule-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 0.125rem;
+  padding-right: 0.125rem;
+}
+
+.schedule-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.schedule-day-heading {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+/* Badge rechts oben: 3 Zustände (기본 루틴 / 가족 식사 조정됨 / 50/10 휴식 반영) */
+.schedule-badge {
+  border-radius: 9999px;
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 10.5px;
+}
+
+.schedule-badge--base {
+  border-width: 1px;
+  border-color: var(--hairline);
+  background-color: var(--bg-secondary);
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.schedule-badge--rescheduled {
+  border-width: 1px;
+  border-color: rgba(255, 158, 109, 0.5);
+  background-color: var(--accent-tint);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.schedule-badge--fiftyten {
+  background-color: var(--accent-primary);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* Banner „50분 집중 + 10분 휴식 패턴 적용됨“ (ab Schritt 17) */
+.fifty-ten-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-radius: 14px;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.fifty-ten-banner-main {
+  display: flex;
+  min-width: 0px;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fifty-ten-banner-dot {
+  height: 0.5rem;
+  width: 0.5rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+}
+
+.fifty-ten-banner-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.fifty-ten-banner-note {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+/* ---------- Wochentage (월 ~ 일) ---------- */
+.weekday-pills {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+.weekday-pill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.weekday-pill--idle {
+  border-width: 1px;
+  border-color: var(--hairline);
+  background-color: var(--bg-secondary);
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.weekday-pill--selected {
+  background-color: var(--accent-primary);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.weekday-pill-day {
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+
+.weekday-pill-date {
+  margin-top: 0.125rem;
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.weekday-pill-date--idle {
+  color: var(--ink-muted);
+}
+
+.weekday-pill-date--selected {
+  color: rgba(24, 25, 27, 0.8);
+}
+
+/* Punkt unter dem Datum (Tag mit Änderung); ohne Variante nur Platzhalter */
+.weekday-pill-dot {
+  margin-top: 0.125rem;
+  height: 0.375rem;
+  width: 0.375rem;
+}
+
+.weekday-pill-dot--idle {
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+}
+
+.weekday-pill-dot--selected {
+  border-radius: 9999px;
+  background-color: var(--ink-primary);
+}
+
+/* ---------- Timeline-Box ---------- */
+.timeline-box {
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  padding: 1rem;
+}
+
+.timeline-box-head {
+  margin-bottom: 0.625rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom-width: 1px;
+  border-color: var(--hairline);
+  padding-bottom: 0.625rem;
+}
+
+.timeline-box-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.timeline-box-dot {
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+}
+
+.timeline-box-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.timeline-scroll-hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+/* Scrollbereich: 368px = 5 Zeilen à 66px + 9px Abstand */
+.timeline-list {
+  padding-right: 0.125rem;
+  height: 368px;
+}
+.timeline-list > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 9px;
+  margin-bottom: 0;
+}
+
+/* Zeile: Grundform + Variante je nach Eintrag */
+.timeline-row {
+  display: flex;
+  height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-radius: 16px;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.timeline-row--default {
+  border-width: 1px;
+  border-color: var(--hairline);
+  background-color: #FFFFFF;
+}
+
+.timeline-row--break {
+  border-width: 1px;
+  border-color: rgba(255, 158, 109, 0.35);
+  background-color: rgba(255, 243, 236, 0.75);
+}
+
+.timeline-row--social {
+  border-width: 1px;
+  border-color: rgba(255, 158, 109, 0.4);
+  background-color: rgba(255, 243, 236, 0.6);
+}
+
+.timeline-row--rescheduled {
+  border-width: 1px;
+  border-color: rgba(255, 158, 109, 0.5);
+  background-color: rgba(255, 243, 236, 0.65);
+}
+
+.timeline-row--moved {
+  border-width: 1px;
+  border-style: dashed;
+  border-color: var(--accent-primary);
+  background-color: var(--bg-secondary);
+}
+
+/* Übertrag (Mittwoch): zusätzlich .ios-glass-accent im Markup */
+.timeline-row--carry {
+  border-width: 1px;
+  border-color: var(--accent-primary);
+}
+
+.timeline-row-main {
+  display: flex;
+  min-width: 0px;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.timeline-time {
+  width: 2.75rem;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-time--default {
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.timeline-time--moved {
+  font-weight: 600;
+  color: var(--ink-muted);
+  -webkit-text-decoration-line: line-through;
+  text-decoration-line: line-through;
+}
+
+.timeline-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+}
+
+.timeline-title--default {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.timeline-title--moved {
+  font-weight: 500;
+  color: var(--ink-muted);
+  -webkit-text-decoration-line: line-through;
+  text-decoration-line: line-through;
+}
+
+/* Tag rechts in der Zeile: Grundform + Variante */
+.timeline-tag {
+  flex-shrink: 0;
+  border-radius: 9999px;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+  font-size: 10px;
+}
+
+.timeline-tag--default {
+  background-color: var(--bg-secondary);
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.timeline-tag--break {
+  background-color: #FFFFFF;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.timeline-tag--social {
+  background-color: rgba(255, 158, 109, 0.3);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.timeline-tag--accent {
+  background-color: var(--accent-tint);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.timeline-tag--rescheduled {
+  background-color: var(--accent-primary);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.timeline-tag--moved {
+  border-width: 1px;
+  border-color: rgba(255, 158, 109, 0.5);
+  background-color: var(--accent-tint);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.timeline-tag--carry {
+  background-color: var(--accent-primary);
+  font-weight: 700;
+  color: var(--ink-primary);
+}

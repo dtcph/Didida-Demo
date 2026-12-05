@@ -186,7 +186,11 @@
     "type": "didi-reschedule",
     "text": "13문제나 풀었네, 정말 잘했어! 저녁 식사 시간 고려해서 <strong>비문학은 2지문으로 줄이고</strong>, 오늘 <strong>오답 복습은 이틀 뒤(수요일)로 옮겨둘게</strong>. 맛있게 먹어!",
     "nextPreview": "📚 13:30 점심 후 공부 복귀 알림 받기",
-    "nextRoleHint": "디디 먼저 알림 · 탭(↑)하여 실행"
+    "nextRoleHint": "디디 먼저 알림 · 탭(↑)하여 실행",
+    "chips": [
+      "비문학 3→2지문 축소",
+      "오답 복습 → 수요일 이월"
+    ]
   },
   {
     "num": 13,
@@ -202,7 +206,7 @@
       "icon": "📚",
       "time": "13:30",
       "title": "점심 맛있게 먹었어?",
-      "bodyHtml": "<div class=\"ios-glass-card rounded-[22px] p-5 text-center space-y-2.5\"> <p class=\"text-[15.5px] leading-[1.55] text-[#18191B]\"> 이제 슬슬 다시 공부할 시간이야.<br/> 다음은 <strong>국어 문학 1강</strong>이야! </p> <span class=\"inline-block px-3 py-1 rounded-full bg-[#FFF3EC] text-[11.5px] font-semibold text-[#18191B]\"> 짧은 휴식이 길어지지 않게 바로 복귀 </span> </div>",
+      "bodyHtml": "<div class=\"tk-message ios-glass-card\"> <p class=\"tk-message-text\"> 이제 슬슬 다시 공부할 시간이야.<br/> 다음은 <strong>국어 문학 1강</strong>이야! </p> <span class=\"tk-message-chip\"> 짧은 휴식이 길어지지 않게 바로 복귀 </span> </div>",
       "primaryBtn": "공부 복귀하기",
       "userReplyAfterDismiss": "응, 다시 자리 앉아서 국어 문학 시작할게!",
       "chatCardTitle": "📚 점심 후 복귀 알림",
@@ -225,7 +229,7 @@
       "icon": "🎧",
       "time": "16:30",
       "title": "잠깐 쉬어갈 시간이야.",
-      "bodyHtml": "<div class=\"space-y-3 text-left\"> <div class=\"ios-glass-card rounded-[20px] p-4\"> <p class=\"text-[14.5px] leading-[1.55] text-[#18191B]\"> 지금까지 너무 잘했어! 풀던 문제만 마무리하고 잠깐 나가서 걸어보자. 산책하면서 들을 노래도 골라놨어. </p> </div> <div class=\"ios-glass-accent rounded-[18px] p-3.5 flex items-center justify-between\"> <div class=\"flex items-center gap-2.5\"> <div class=\"w-10 h-10 rounded-[12px] bg-[#18191B] text-white flex items-center justify-center text-[16px]\">🎵</div> <div> <p class=\"text-[13px] font-bold text-[#18191B]\">산책 리프레시 플레이리스트</p> <p class=\"text-[11px] text-[#686D76]\">Spotify · Apple Music 바로 열기</p> </div> </div> <span class=\"px-2.5 py-1 rounded-full bg-white text-[11px] font-bold text-[#18191B] border border-[#FF9E6D]/40\">20분</span> </div> </div>",
+      "bodyHtml": "<div class=\"tk-stack\"> <div class=\"tk-card ios-glass-card\"> <p class=\"tk-card-text\"> 지금까지 너무 잘했어! 풀던 문제만 마무리하고 잠깐 나가서 걸어보자. 산책하면서 들을 노래도 골라놨어. </p> </div> <div class=\"tk-playlist ios-glass-accent\"> <div class=\"tk-playlist-main\"> <div class=\"tk-playlist-icon\">🎵</div> <div> <p class=\"tk-playlist-title\">산책 리프레시 플레이리스트</p> <p class=\"tk-playlist-sub\">Spotify · Apple Music 바로 열기</p> </div> </div> <span class=\"tk-playlist-chip\">20분</span> </div> </div>",
       "primaryBtn": "휴식 수락",
       "secondaryBtn": "미루기",
       "startWalkTimer": true,
@@ -249,7 +253,7 @@
       "icon": "🍽️",
       "time": "18:20",
       "title": "곧 저녁 먹을 시간이네!",
-      "bodyHtml": "<div class=\"ios-glass-card rounded-[22px] p-5 text-center space-y-2\"> <p class=\"text-[15.5px] leading-[1.55] text-[#18191B]\"> 조정해 둔 <strong>국어 비문학 2지문</strong>은<br/>다 끝냈어? </p> <span class=\"inline-block px-3 py-1 rounded-full bg-[#FFF3EC] text-[11.5px] font-semibold text-[#18191B]\"> 19:00 가족 저녁 식사 전 마무리 </span> </div>",
+      "bodyHtml": "<div class=\"tk-message tk-message--compact ios-glass-card\"> <p class=\"tk-message-text\"> 조정해 둔 <strong>국어 비문학 2지문</strong>은<br/>다 끝냈어? </p> <span class=\"tk-message-chip\"> 19:00 가족 저녁 식사 전 마무리 </span> </div>",
       "primaryBtn": "응, 끝냈어",
       "userReplyAfterDismiss": "응, 비문학 2지문 다 끝내고 집 가는 길!",
       "chatCardTitle": "🍽️ 저녁 전 체크",
@@ -272,7 +276,7 @@
       "icon": "🌙",
       "time": "22:30",
       "title": "오늘 하루 어땠어?",
-      "bodyHtml": "<div class=\"space-y-2.5 text-left\"> <div class=\"ios-glass-accent rounded-[20px] p-4 space-y-2\"> <div class=\"flex items-center justify-between\"> <span class=\"text-[11.5px] font-bold text-[#686D76]\">오늘의 기록</span> <span class=\"px-2.5 py-0.5 rounded-full bg-white text-[11px] font-bold text-[#18191B]\">정말 잘했어!</span> </div> <p class=\"text-[26px] font-bold tracking-[-0.03em] text-[#18191B] tabular-nums leading-tight\"> 총 순공 시간: 6시간 40분 </p> <p class=\"text-[12px] text-[#18191B] leading-[1.45]\"> • 완료: <strong>수학 인강 2강</strong> · <strong>기출 13문제</strong> · <strong>비문학 2지문</strong> </p> <div class=\"bg-white/90 rounded-[12px] p-2.5 text-[11.5px] text-[#18191B] space-y-1 border border-[#ECEEF0]\"> <p>• <strong>내일 첫 시작:</strong> 남은 수학 기출 2문제</p> <p>• <strong>오답 복습:</strong> 화·목 학원 피해 <strong>이틀 뒤(수요일)</strong> 배치</p> </div> </div> </div>",
+      "bodyHtml": "<div class=\"tk-stack-tight\"> <div class=\"tk-summary ios-glass-accent\"> <div class=\"tk-summary-head\"> <span class=\"tk-summary-label\">오늘의 기록</span> <span class=\"tk-summary-chip\">정말 잘했어!</span> </div> <p class=\"tk-summary-total\"> 총 순공 시간: 6시간 40분 </p> <p class=\"tk-summary-done\"> • 완료: <strong>수학 인강 2강</strong> · <strong>기출 13문제</strong> · <strong>비문학 2지문</strong> </p> <div class=\"tk-summary-box\"> <p>• <strong>내일 첫 시작:</strong> 남은 수학 기출 2문제</p> <p>• <strong>오답 복습:</strong> 화·목 학원 피해 <strong>이틀 뒤(수요일)</strong> 배치</p> </div> </div> </div>",
       "primaryBtn": "오늘 하루 마무리",
       "chatCardTitle": "🌙 오늘의 기록 · 총 순공 시간: 6시간 40분",
       "chatCardText": "수학 인강 2강 · 기출 13문제 · 비문학 2지문 완료! 남은 수학 2문제는 내일 첫 시작으로, 오답 복습은 이틀 뒤(수요일)로 배치했어."
@@ -292,6 +296,9 @@
     "didiText": "기억해둘게! 그럼 내일(화요일)부터는 <strong>오후에 50분 공부하고 10분씩 자주 쉬는 패턴</strong>으로 배치해 볼게. 오늘 정말 고생 많았어.",
     "nextPreview": "📅 주간 일정에서 50/10 패턴 & 수요일 이월 확인하기",
     "nextRoleHint": "시나리오 완료 · 탭(↑)하여 캘린더 열기",
-    "isFinalStep": true
+    "isFinalStep": true,
+    "chips": [
+      "화~금 오후 · 50분 집중 + 10분 휴식 적용"
+    ]
   }
 ]

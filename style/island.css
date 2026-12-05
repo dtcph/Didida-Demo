@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Dynamic Island über dem Bezel (Alerts + Live-Timer)
+   ========================================================================== */
+
+/* Position = Insel im Bezel-Bild (x 164..286, y 37..73 von 450x920).
+   Ruhezustand unsichtbar; .on = sichtbar, .is-live = Live-Anzeige (Timer) */
+.island {
+  position: absolute;
+  left: 50%;
+  top: 37px;
+  width: 122px;
+  height: 36px;
+  transform: translateX(-50%);
+  border-radius: 18px;
+  background: #000;
+  opacity: 0;
+  z-index: 210;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.45s ease,
+    opacity 0.25s ease;
+}
+.island.on {
+  opacity: 1;
+}
+.island-content {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.island-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.island-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  flex-shrink: 0;
+}
+.island.is-live .island-dot {
+  animation: island-pulse 1.4s ease-in-out infinite;
+}
+@keyframes island-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

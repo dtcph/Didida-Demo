@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Chat-Tab: Nachrichtenverlauf, Bubbles, Scan-Karte, Alarm-Karten
+   ========================================================================== */
+
+.chat-view {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Scrollbarer Verlauf; Abstand zwischen den Nachrichten */
+.chat-feed {
+  flex: 1 1 0%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-bottom: 1.25rem;
+  padding-top: 0.875rem;
+}
+.chat-feed > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+/* ---------- Zeitstempel-Trenner („월요일 - 08:10“) ---------- */
+.chat-divider {
+  padding-top: 0.25rem;
+  text-align: center;
+}
+
+.chat-divider-label {
+  display: inline-block;
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: var(--hairline);
+  background-color: var(--bg-secondary);
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 10.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+/* ---------- Didi-Nachricht (Avatar + Bubble) ---------- */
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.didi-avatar {
+  margin-top: 0.125rem;
+  display: flex;
+  height: 1.75rem;
+  width: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+}
+
+.didi-avatar-logo {
+  width: 13px;
+}
+
+.didi-bubble {
+  border-radius: 18px;
+  border-top-left-radius: 4px;
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+.didi-bubble > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.375rem;
+  margin-bottom: 0;
+}
+
+/* Breite der Bubble: normale Nachricht / Abschluss- und Alarm-Karte */
+.didi-bubble--chat {
+  max-width: 84%;
+}
+
+.didi-bubble--wide {
+  max-width: 85%;
+}
+
+.didi-bubble-text {
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: var(--ink-primary);
+}
+
+.didi-bubble-time {
+  display: block;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+/* Chips unter einer Didi-Nachricht (z. B. „오답 복습 → 수요일 이월“) */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding-top: 0.125rem;
+}
+
+.chip {
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: rgba(255, 158, 109, 0.5);
+  background-color: #FFFFFF;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* ---------- Jiwoos Nachricht (dunkle Bubble rechts) ---------- */
+.user-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.user-bubble {
+  max-width: 82%;
+  border-radius: 18px;
+  border-top-right-radius: 4px;
+  background-color: var(--ink-user-bubble);
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  color: #FFFFFF;
+}
+.user-bubble > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+.user-bubble-text {
+  font-size: 13.5px;
+  line-height: 1.52;
+}
+
+.user-bubble-time {
+  display: block;
+  text-align: right;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Scan-Karte (Schritt 2: 3 Fotos) ---------- */
+.scan-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 0.875rem;
+}
+.scan-card > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.scan-beam-bar {
+  pointer-events: none;
+  position: absolute;
+  left: 0px;
+  right: 0px;
+  top: 0px;
+  z-index: 20;
+  height: 3rem;
+  background-image: linear-gradient(to bottom, transparent, rgba(255, 158, 109, 0.35), transparent);
+}
+
+.scan-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scan-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* Status rechts oben: „업로드 준비됨“ → nach dem Scan .is-done („스캔 완료 ✓“) */
+.scan-card-status {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.scan-card-status.is-done {
+  color: var(--ink-primary);
+}
+
+.scan-doc-list {
+  font-size: 12px;
+}
+.scan-doc-list > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.375rem;
+  margin-bottom: 0;
+}
+
+.scan-doc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 11px;
+  border-width: 1px;
+  border-color: var(--hairline);
+  background-color: var(--bg-secondary);
+  padding: 0.5rem;
+}
+
+/* Label je Dokument: „대기“ → nach dem Scan .is-done (z. B. „32강 인식“) */
+.scan-doc-pill {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.scan-doc-pill.is-done {
+  border-radius: 9999px;
+  background-color: var(--accent-tint);
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+  color: var(--ink-primary);
+}
+
+.scan-btn {
+  width: 100%;
+  border-radius: 12px;
+  background-color: var(--accent-primary);
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* ---------- Alarm-Karte im Verlauf („디디 먼저 알림“, klickbar) ---------- */
+.alarm-card {
+  text-align: left;
+}
+
+.alarm-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.alarm-card-badge {
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: rgba(255, 158, 109, 0.45);
+  background-color: #FFFFFF;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.alarm-card-time {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+.alarm-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.alarm-card-text {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+/* Spaziertimer-Pille in der 16:30-Karte */
+.walk-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--ink-primary);
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #FFFFFF;
+}
+
+.walk-timer-dot {
+  height: 0.375rem;
+  width: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+}
+
+.alarm-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top-width: 1px;
+  border-color: rgba(255, 158, 109, 0.25);
+  padding-top: 0.25rem;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}

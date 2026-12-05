@@ -1,0 +1,35 @@
+/* ==========================================================================
+   iOS-Statusleiste (Uhrzeit + Signal/WLAN/Akku)
+   ========================================================================== */
+
+.statusbar {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  height: 64px;
+  flex-shrink: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 56px;
+  padding-right: 35px;
+}
+
+/* Uhrzeit (Text wird pro Story-Schritt gesetzt) */
+.statusbar-clock {
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+/* Statusleisten-Icons: Ausschnitt (x 284..370, y 22..42) aus dem weißen Statusbar-Bild,
+   per brightness(0) dunkel eingefärbt (weißer App-Hintergrund) */
+.status-icons {
+  width: 86px;
+  height: 20px;
+  background: url("../img/Status bar - iPhone.png") -284px -22px / 402px 62px no-repeat;
+  filter: brightness(0) opacity(0.92);
+}

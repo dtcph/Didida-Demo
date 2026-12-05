@@ -1,0 +1,475 @@
+/* ==========================================================================
+   Vollbild-Alarm (Takeover): klassisches Layout, Inhalte aus story.json, Alert-Layout
+   ========================================================================== */
+
+/* Overlay über der App. Hinweis: Hintergrund ist transparent, nur Blur (wie bisher) */
+.takeover-overlay {
+  position: absolute;
+  inset: 0px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-bottom: 2rem;
+  padding-top: 3.5rem;
+  -webkit-backdrop-filter: blur(120px);
+  backdrop-filter: blur(120px);
+}
+
+/* ---------- Kopf: Badge, Icon, große Uhrzeit, Titel ---------- */
+.takeover-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 0.25rem;
+  text-align: center;
+}
+.takeover-header > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.625rem;
+  margin-bottom: 0;
+}
+
+.takeover-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: rgba(255, 158, 109, 0.45);
+  background-color: var(--accent-tint);
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.takeover-badge-dot {
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+}
+
+.takeover-badge-text {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.takeover-icon-circle {
+  margin-top: 0.375rem;
+  margin-bottom: 0.375rem;
+  display: flex;
+  height: 3.5rem;
+  width: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+}
+
+.takeover-icon {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.takeover-time {
+  font-size: 36px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+}
+
+.takeover-title {
+  max-width: 310px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+/* Mittlerer Bereich (Inhalt kommt aus story.json → takeover.bodyHtml) */
+.takeover-body {
+  margin-top: auto;
+  margin-bottom: auto;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* ---------- Buttons unten ---------- */
+.takeover-actions {
+  padding-top: 0.25rem;
+}
+
+.takeover-primary {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background-color: var(--accent-primary);
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+.takeover-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+/* „취소“ bzw. „미루기“ unter dem Haupt-Button */
+.takeover-cancel {
+  width: 100%;
+  height: 22px;
+  margin-top: 11px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--ink-secondary);
+  border-radius: 999px;
+}
+.takeover-cancel:hover {
+  background: rgba(24, 25, 27, 0.05);
+}
+
+/* ---------- Inhalte der Alarme (Klassen werden in story.json → bodyHtml benutzt) ---------- */
+/* 13:30 / 18:20: zentrierte Nachrichtenkarte */
+.tk-message {
+  border-radius: 22px;
+  padding: 1.25rem;
+  text-align: center;
+}
+.tk-message > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.625rem;
+  margin-bottom: 0;
+}
+
+.tk-message.tk-message--compact > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.tk-message-text {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.tk-message-chip {
+  display: inline-block;
+  border-radius: 9999px;
+  background-color: var(--accent-tint);
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* 16:30: Text-Karte + Playlist */
+.tk-stack {
+  text-align: left;
+}
+.tk-stack > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+.tk-card {
+  border-radius: 20px;
+  padding: 1rem;
+}
+
+.tk-card-text {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.tk-playlist {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 18px;
+  padding: 0.875rem;
+}
+
+.tk-playlist-main {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.tk-playlist-icon {
+  display: flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background-color: var(--ink-primary);
+  font-size: 16px;
+  color: #FFFFFF;
+}
+
+.tk-playlist-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.tk-playlist-sub {
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.tk-playlist-chip {
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: rgba(255, 158, 109, 0.4);
+  background-color: #FFFFFF;
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* 22:30: Tagesbilanz */
+.tk-stack-tight {
+  text-align: left;
+}
+.tk-stack-tight > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.625rem;
+  margin-bottom: 0;
+}
+
+.tk-summary {
+  border-radius: 20px;
+  padding: 1rem;
+}
+.tk-summary > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.tk-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tk-summary-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.tk-summary-chip {
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.tk-summary-total {
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+}
+
+.tk-summary-done {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.tk-summary-box {
+  border-radius: 12px;
+  border-width: 1px;
+  border-color: var(--hairline);
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 0.625rem;
+  font-size: 11.5px;
+  color: var(--ink-primary);
+}
+.tk-summary-box > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Alert-Layout im iOS-Stil (Morgen-Alarm, takeover.layout = "alert"):
+   Zurück-Button, Titel oben links, Notizen in der Mitte, scrollbare Timetable
+   ========================================================================== */
+.takeover-alert {
+  display: none;
+}
+.takeover-overlay.alert-mode {
+  padding: 0;
+  justify-content: flex-start;
+  background: #fff;
+  backdrop-filter: none;
+}
+.takeover-overlay.alert-mode > :not(.takeover-alert) {
+  display: none;
+}
+.takeover-overlay.alert-mode > .takeover-alert {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 66px 22px 34px;
+}
+.alert-back {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 0;
+  background: #fff;
+  color: var(--ink-primary);
+  box-shadow: 0 2px 12px rgba(24, 25, 27, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.alert-title {
+  margin: 14px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+.alert-subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.alert-center {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 8px 4px;
+}
+.alert-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+.alert-notes-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+.alert-note {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  max-width: 300px;
+}
+.alert-note-strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+.alert-timetable-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin: 0 4px 6px;
+}
+/* 3 Zeilen sichtbar, die 4. angeschnitten (3,5 × 52px), Rest per overflow-y scrollbar */
+.alert-timetable {
+  height: calc(52px * 3.5);
+  flex-shrink: 0;
+  border-radius: 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--hairline);
+  overflow-y: auto;
+}
+.alert-row {
+  height: 52px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+.alert-row:last-child {
+  border-bottom: 0;
+}
+.alert-row-time {
+  width: 46px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+.alert-row-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+.alert-primary {
+  margin-top: 12px;
+  width: 100%;
+  height: 52px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  color: var(--ink-primary);
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(255, 158, 109, 0.35);
+  flex-shrink: 0;
+}
+.alert-primary:hover {
+  background: var(--accent-hover);
+}
+
+.alert-back-icon {
+  height: 18px;
+  width: 18px;
+}

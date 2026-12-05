@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Tab-Leiste unten (디디 채팅 / 주간 일정) und Home-Indikator
+   ========================================================================== */
+
+.tabbar {
+  position: absolute;
+  left: 0px;
+  right: 0px;
+  bottom: 0px;
+  z-index: 20;
+  border-top-width: 1px;
+  border-color: rgba(236, 238, 240, 0.9);
+  padding-left: 2rem;
+  padding-right: 2rem;
+  padding-bottom: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.tabbar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Tab-Button: aktiv (--active) / inaktiv (--idle) wird per JS getauscht */
+.tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.tab-btn--active {
+  color: var(--ink-primary);
+}
+
+.tab-btn--idle {
+  color: var(--ink-secondary);
+}
+
+.tab-btn--with-dot {
+  position: relative;
+}
+
+.tab-btn-icon {
+  margin-bottom: 0.125rem;
+  display: flex;
+  height: 1.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.tab-btn--active .tab-btn-icon {
+  background-color: var(--accent-tint);
+}
+
+/* Das Chat-Icon bleibt immer dunkel (wie bisher) */
+.tab-icon-chat {
+  color: var(--ink-primary);
+}
+
+.tab-btn-label {
+  font-size: 11px;
+  letter-spacing: -0.025em;
+}
+
+.tab-btn--active .tab-btn-label {
+  font-weight: 600;
+}
+
+.tab-btn--idle .tab-btn-label {
+  font-weight: 500;
+}
+
+/* Punkt am Wochenplan-Tab, wenn sich der Plan geändert hat */
+.tab-dot {
+  position: absolute;
+  right: 2.75rem;
+  top: 0.25rem;
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+}
+
+/* iOS Home-Indikator (führt zurück zum Homescreen) */
+.home-indicator-btn {
+  display: block;
+  width: 100%;
+  padding: 6px 0 2px;
+  margin-top: 2px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.home-indicator-bar {
+  margin-left: auto;
+  margin-right: auto;
+  height: 0.25rem;
+  width: 8rem;
+  border-radius: 9999px;
+  background-color: var(--ink-primary);
+  opacity: 0.85;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.home-indicator-btn:hover .home-indicator-bar {
+  transform: scaleX(1.12);
+  opacity: 1;
+}
+.home-indicator-btn:active .home-indicator-bar {
+  transform: scaleX(0.9);
+}

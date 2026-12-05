@@ -1,8 +1,9 @@
 /* ==========================================================================
-   Homescreen (Einstiegspunkt) – Hintergrundbild img/home.png (Click-Dummy)
-   Das Bild enthält den Geräterahmen; es wird so skaliert/verschoben, dass nur
-   der Bildschirmbereich den App-Rahmen füllt (Rahmen wird abgeschnitten).
+   Homescreen (Einstieg) und Splash (Lottie-Logo-Reveal)
    ========================================================================== */
+
+/* Homescreen: Hintergrundbild img/home.png (Click-Dummy). Das Bild enthält den
+   Geräterahmen; es wird so skaliert/verschoben, dass nur der Bildschirm sichtbar ist. */
 .home-screen {
   position: absolute;
   inset: 0;
@@ -15,7 +16,6 @@
   will-change: transform, opacity;
 }
 .home-screen.launching {
-  /* transform: scale(9); */
   opacity: 0;
   pointer-events: none;
 }
@@ -64,30 +64,7 @@
   background: rgba(0, 0, 0, 0.18);
 }
 
-/* iOS Home-Indikator in der App (führt zurück zum Homescreen) */
-.home-indicator-btn {
-  display: block;
-  width: 100%;
-  padding: 6px 0 2px;
-  margin-top: 2px;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
-.home-indicator-btn > div {
-  transition:
-    transform 0.15s ease,
-    opacity 0.15s ease;
-}
-.home-indicator-btn:hover > div {
-  transform: scaleX(1.12);
-  opacity: 1;
-}
-.home-indicator-btn:active > div {
-  transform: scaleX(0.9);
-}
-
-/* Splash: orangener Hintergrund, Lottie-Logo-Reveal (liegt unter dem Homescreen, über der App) */
+/* Splash: orangener Hintergrund mit Lottie-Logo-Reveal (unter dem Homescreen, über der App) */
 .splash {
   position: absolute;
   inset: 0;
@@ -95,10 +72,17 @@
   display: none;
   align-items: center;
   justify-content: center;
-  background: var(--accent-primary, #ff9e6d);
+  background: var(--accent-primary);
   opacity: 1;
   transition: opacity 0.5s ease;
 }
-.splash.show { display: flex; }
-.splash.hide { opacity: 0; pointer-events: none; }
-.splash-lottie { width: 72%; }
+.splash.show {
+  display: flex;
+}
+.splash.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+.splash-lottie {
+  width: 72%;
+}

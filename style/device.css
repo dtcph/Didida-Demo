@@ -1,0 +1,35 @@
+/* ==========================================================================
+   iPhone-Gerät: Bezel-Bild und Bildschirm-Ausschnitt
+   ========================================================================== */
+
+/* Bezel-Bild (450x920) liegt über dem Bildschirm. Der Bildschirm sitzt in der
+   transparenten Aussparung des Bildes (x 24..426, y 23..897 → in %). */
+.device {
+  position: relative;
+  width: 450px;
+  height: 920px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 28px 50px rgba(24, 25, 27, 0.22));
+}
+.iphone-frame {
+  position: absolute;
+  left: 5.333%;
+  top: 2.5%;
+  width: 89.333%;
+  height: 95%;
+  background-color: var(--bg-canvas);
+  overflow: hidden;
+  border-radius: 50px;
+  display: flex;
+  flex-direction: column;
+}
+.device-bezel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 200;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}

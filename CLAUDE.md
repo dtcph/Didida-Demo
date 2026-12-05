@@ -9,75 +9,80 @@ Design-Specs stehen in `didida_doku.md` (Quelle der Wahrheit für Inhalte).
 
 ## Stack
 
-- Reines HTML/CSS/JS, kein Build, kein Framework. Öffnen per Browser (index.html) – wegen `fetch()` für `js/json/story.json`
+- Reines HTML/CSS/JS, kein Build, kein Framework, **kein Tailwind mehr** (seit V2: alle Styles stehen als
+  normales CSS in `style/`). Öffnen per Browser (index.html) – wegen `fetch()` für `js/json/*.json`
   über einen lokalen Server (Live Server / `python3 -m http.server`), nicht per Doppelklick (file://).
-- Lottie (`lottie-web` 5.12.2 via cdnjs) für den Logo-Reveal. Tailwind via CDN (`cdn.tailwindcss.com`), Schrift Pretendard via CDN. Sprache der UI: Koreanisch
-  (Doku, Kommentare und Regieanweisungen: Deutsch).
+- CDN: Schrift Pretendard, Lottie (`lottie-web` 5.12.2 via cdnjs) für den Logo-Reveal.
+- Sprache der UI: Koreanisch (Doku, Kommentare und Regieanweisungen: Deutsch).
 
 ## Struktur
 
-- `index.html` – Markup: Statusleiste (Uhr + Icons), Chat-Feed, Tabs (Chat / Wochenplan),
-  Proactive-Takeover-Overlay, Home-Screen-Overlay (`#home-screen`)
-- `style/main.css` – Design-Tokens (60-30-10), Glassmorphism, Animationen
-- `style/home.css` – Home-Screen (Hintergrundbild, unsichtbare Klickbox, Zoom-Übergang, Home-Indikator)
-- `js/app.js` – Logik: 17-Schritte-Storyboard (`STORY_STEPS`, aus JSON geladen), Wochenpläne, Rendering.
-  Startet NICHT mehr selbst (kein `DOMContentLoaded`-Auto-Start).
-- `js/island.js` – Dynamic-Island-Overlay (Alerts + Live-Timer)
-- `js/lottie/logo-reveal.json` – Lottie-Animation (weißes Logo, 30 fps), läuft beim ersten Öffnen einmal auf Orange (`#splash`)
-- `js/keys.js` – Pfeiltasten: → weiter (bestätigt auch offenen Alarm), ← einen Schritt zurück (`goBackStoryStep` / `jumpToStep` in app.js)
-- `js/home.js` – Einstieg: Klick auf Didida-Icon öffnet die App, Home-Indikator führt zurück
-- `js/menu.js` – ⋮-Kapitelmenü oben rechts (iOS-Popover): Kapitel 1 → `resetStory()`, Kapitel 2/3 → `jumpToChapter(n)`
-- `js/json/story.json` – die 17 Storyboard-Schritte (vormals `STORY_STEPS` in app.js), von `app.js` per `fetch` geladen
-  (Promise `storyReady`); Inhalte/Texte hier bearbeiten. Kommentare sind in JSON nicht möglich.
+- `index.html` – gesamtes Markup mit sprechenden Klassen + `<template>`-Bausteine (unten in der Datei) für alles,
+  was per JS eingefügt wird (Chat-Nachrichten, Scan-Karte, Alarm-Karte, Wochentag, Timeline-Zeile, Alert-Layout,
+  Insel-Zeile). Template-Konvention: `data-slot` = Text, `data-html` = HTML, `data-part` = optionaler Teil.
+  Klicks laufen über `data-action="…"` (Zuordnung in `js/main.js`, Objekt `Actions`).
+- `style/` – ein CSS pro Bereich, Ladereihenfolge wie in index.html:
+  `base.css` (Design-Tokens, Reset, `.hidden`, geteilte Glas-Oberflächen `.ios-glass-*`, `.ios-btn`, `.ios-scroll`,
+  Animationen) → `device.css` → `statusbar.css` → `nav.css` (inkl. ⋮-Menü) → `chat.css` → `composer.css` →
+  `schedule.css` → `takeover.css` (inkl. `.tk-*`-Klassen für die Alarm-Inhalte aus story.json und Alert-Layout) →
+  `tabbar.css` (inkl. Home-Indikator) → `island.css` → `home.css` (inkl. Splash).
+  Varianten als eigene Klassen, z. B. `.timeline-row--break`, `.weekday-pill--selected`, `.schedule-badge--fiftyten`;
+  Zustände als `.is-done`, `.is-active`, `.hidden`. Farben über Tokens (`var(--accent-primary)` usw.).
+- `js/` – je Datei ein Objekt (klassische Skripte, globale Konstanten, Ladereihenfolge in index.html):
+  - `core/dom.js` `Dom` (Template-Helfer) · `core/state.js` `State` (Zustand) · `core/data.js` `Data` (lädt JSON, `Data.ready`)
+  - `ui/island.js` `Island` · `ui/composer.js` `Composer` (Typewriter) · `ui/chat-feed.js` `ChatFeed` ·
+    `ui/doc-scan.js` `DocScan` · `ui/walk-timer.js` `WalkTimer` · `ui/takeover.js` `Takeover` ·
+    `ui/schedule.js` `Schedule` · `ui/tabs.js` `Tabs` · `ui/chapter-menu.js` `ChapterMenu` ·
+    `ui/home.js` `Home` + `Device` · `ui/splash.js` `Splash`
+  - `story/story.js` `Story` (reset, advance, back, jumpToChapter, jumpToStep, render, Auto-Advance)
+  - `input/keys.js` `Keys` (Pfeiltasten) · `main.js` (Start + `Actions`)
+- `js/json/story.json` – die 17 Storyboard-Schritte (Texte, Alarme inkl. `bodyHtml`, `chips`, `diText`/`diPriority`).
+- `js/json/schedules.json` – Wochenpläne (`base`, `fiftyTen`), Datumsangaben (`dates`), Texte im Wochenplan (`labels`).
+- `js/lottie/logo-reveal.json` – Lottie-Animation (weißes Logo, 30 fps), läuft beim ersten Öffnen einmal auf Orange (`#splash`).
 - `img/Bezel.png` – iPhone-Rahmen (450x920, transparent, inkl. Dynamic Island), liegt per `.device-bezel`
   (z-index 200, `pointer-events:none`) über allem; Bildschirm = `.iphone-frame` in der Aussparung
-  (x 24..426, y 23..897). `.device` wird per `zoom` (`fitDevice()` in `js/home.js`) ans Fenster angepasst.
-  Darüber liegt `#island` (z-index 210, exakt auf der Bezel-Insel, Ruhezustand unsichtbar) – gesteuert von `js/island.js`:
-  `showIslandAlert(text, priority)` (kurzer Alert; `step.diText`/`diPriority` aus story.json, außer „디디다 · …"-Füllern).
-  Die Insel zeigt immer nur EINE Info: kommen mehrere kurz hintereinander, gewinnt die höchste `diPriority` (Gleichstand: neueste),
-  `setIslandLive(text)` (Live-Anzeige, z. B. 20-Min.-Spaziertimer ab 16:30), `resetIsland()`.
-- `img/Status bar - iPhone.png` – weißes Statusbar-Bild (402x62); nur der Icon-Ausschnitt (Signal/WLAN/Akku) wird
-  per `.status-icons` (dunkel gefärbt) genutzt. Die Uhrzeit bleibt Text (`#ios-clock`), da die Demo sie pro Schritt setzt.
-- `img/home.png` – Home-Screen-Hintergrund (Kopie von `sample-imgs/Ex Home.png`, inkl. Gerätrahmen,
-  der per `background-size/position` abgeschnitten wird)
-- `sample-imgs/` – lokale Beispiele, per .gitignore NICHT in git (alles, was die App braucht, nach `img/` kopieren)
-- `didida_doku.md` – Projektdokumentation (Vision, Persona, Storyboard, CI/Design-Specs)
+  (x 24..426, y 23..897). `.device` wird per `zoom` (`Device.fit()`) ans Fenster angepasst.
+  Darüber liegt `#island` (z-index 210, exakt auf der Bezel-Insel, Ruhezustand unsichtbar), gesteuert von `Island`:
+  `Island.alert(text, priority)` – immer nur EINE Info; bei mehreren kurz hintereinander gewinnt die höchste
+  `diPriority` (Gleichstand: neueste); bei offenem Vollbild-Alarm keine Alerts. `Island.setLive(text)` (Spaziertimer).
+- `img/Status bar - iPhone.png` – nur der Icon-Ausschnitt (Signal/WLAN/Akku) wird per `.status-icons` genutzt;
+  die Uhrzeit bleibt Text (`#ios-clock`).
+- `img/home.png` – Home-Screen-Hintergrund (inkl. Gerätrahmen, per `background-size/position` abgeschnitten).
+- `sample-imgs/` – lokale Beispiele, per .gitignore NICHT in git (alles, was die App braucht, nach `img/` kopieren).
+- `didida_doku.md` – Projektdokumentation (Vision, Persona, Storyboard, CI/Design-Specs).
 
 ## Ablauf / Einstieg
 
 - Seite startet auf dem Home-Screen (Bild + unsichtbarer Button `#didida-launcher` über dem orangen Icon).
-- Erster Klick auf das Icon: Zoom-Animation vom Icon aus, dann Logo-Reveal (`#splash`, Lottie Frame 0–60, einmal, kein Loop),
-  danach `resetStory()` und Splash blendet aus. Fällt Lottie/CDN aus, startet die Story direkt.
-- Home-Indikator in der App (`#home-indicator-btn`) → zurück zum Home-Screen; App-Zustand bleibt erhalten,
-  erneutes Öffnen setzt am letzten Schritt fort (kein erneutes `resetStory()`).
-- Zurücksetzen: ⋮-Menü → Kapitel 1 (ruft `resetStory()`). Den separaten „초기화"-Button gibt es nicht mehr.
+- Erster Klick: Homescreen blendet aus, Logo-Reveal (`Splash`, Lottie Frame 0–60, einmal), danach `Story.reset()`.
+  Fällt Lottie/CDN aus, startet die Story direkt.
+- Home-Indikator (`#home-indicator-btn`) → zurück zum Home-Screen; App-Zustand bleibt, erneutes Öffnen setzt fort.
+- Zurücksetzen: ⋮-Menü → Kapitel 1 (`Story.reset()`); Kapitel 2/3 → `Story.jumpToChapter(n)`.
+- Pfeiltasten: → weiter (bestätigt auch einen offenen Alarm), ← einen Schritt zurück (`Story.back()`).
 
-## App-Logik (js/app.js)
+## Story-Logik
 
-- Globaler Zustand: `currentStepIndex`, `isDocsScanned`, `isRescheduled` (Schritt 12), `isFiftyTenMode` (Schritt 17)
 - Schritt-Typen: `didi-chat`, `user-chat`, `scan-card`, `didi-reschedule`, `proactive-takeover`, `closing-dialogue`
-- Proaktive Vollbild-Takeovers (`디디 먼저 알림`): Schritte 10 (08:10), 13 (13:30), 14 (16:30),
-  15 (18:20), 16 (22:30); bleiben danach als anklickbare Karten im Chat und sind wieder öffnbar
-- Takeover-Layouts: Standard = klassisch (`bodyHtml`). Der Morgen-Alarm (Schritt 10) nutzt `takeover.layout: "alert"` (iOS-Alert-Stil:
-  Zurück-Button, Titel oben links, Notizen groß in der Mitte, scrollbare Timetable mit 3,5 sichtbaren Zeilen,
-  Primary-Button) → `renderAlertTakeover()`, Container `#takeover-alert`, Styles `.alert-*` in `style/main.css`.
-- Auto-Advance (`scheduleAutoAdvance`, `AUTO_ADVANCE_DELAY_MS = 500`): Didis Nachrichten laufen alle 0,5 s von selbst nach.
-  Gewartet wird nur bei Jiwoo-Nachrichten, Vollbild-Alarmen und dem Scan (Schritt 2). Entscheidend ist der
-  `nextRoleHint` des aktuellen Schritts: „디디 응답/질문" = automatisch, „지우…"/„디디 먼저 알림" = Klick nötig.
-- Kapitel: 1 „일요일 온보딩", 2 „월요일 낮·조정", 3 „오후·저녁 회고" (Auswahl über das ⋮-Menü im Header; die früheren Quick-Jump-Pills und der Reset-Button sind entfernt)
-- Wichtige Funktionen: `advanceStoryStep`, `jumpToChapter`, `renderStep`, `appendStepToChatFeed`,
-  `openProactiveTakeover`, `switchMainTab`, `renderWeeklyTimeline`, `resetStory`
-- Daten: `BASE_WEEKLY_SCHEDULES`, `FIFTY_TEN_AFTERNOONS`, `WEEKDAY_DATES`
-- Sync Chat → Wochenplan: nach Schritt 12 wandert `21:00 오답 복습` von Mo auf Mi (Badge „월요일에서 이월됨");
-  nach Schritt 17 gilt für Di–Fr nachmittags 50 Min. Lernen + 10 Min. Pause
+- Vollbild-Alarme (`디디 먼저 알림`): Schritte 10 (08:10), 13 (13:30), 14 (16:30), 15 (18:20), 16 (22:30); bleiben
+  danach als klickbare Karten im Chat. Der Morgen-Alarm nutzt `takeover.layout: "alert"` (Template `tpl-alert`).
+  „취소" wirkt wie der Haupt-Button; hat ein Alarm `secondaryBtn` (16:30 „미루기"), ersetzt es „취소" und schiebt auf.
+- Auto-Advance (`Story.AUTO_ADVANCE_DELAY_MS = 500`): Didis Nachrichten laufen von selbst nach; gewartet wird bei
+  Jiwoo-Nachrichten, Alarmen und dem Scan. Entscheidend ist `nextRoleHint`: „디디 응답/질문" = automatisch.
+- Eingabeleiste: Vorschau nur, wenn als Nächstes Jiwoo sendet (Typewriter, `Composer`).
+- Kapitel: 1 „일요일 온보딩", 2 „월요일 낮·조정", 3 „오후·저녁 회고" (⋮-Menü).
+- Sync Chat → Wochenplan: nach Schritt 12 wandert `21:00 오답 복습` von Mo auf Mi; nach Schritt 17 gilt für Di–Fr
+  nachmittags 50/10. Spaziertimer endet, sobald die Story weitergeht.
 
 ## Design-Tokens (60-30-10)
 
-- 60 % Weiß `#FFFFFF`, `#F8F9FA`, Linien `#ECEEF0`; 30 % Anthrazit `#18191B`, `#232528` (User-Bubble),
-  `#686D76`, `#A6ACB5`; 10 % Pastell-Orange `#FF9E6D` (Hover `#F28852`, Tint `#FFF3EC`)
-- Schrift Pretendard, Zahlen/Timer mit `tabular-nums`
+- Definiert in `style/base.css` (`:root`): 60 % Weiß `#FFFFFF`, `--bg-secondary #F8F9FA`, `--hairline #ECEEF0`;
+  30 % `--ink-primary #18191B`, `--ink-user-bubble #232528`, `--ink-secondary #686D76`, `--ink-muted #A6ACB5`;
+  10 % `--accent-primary #FF9E6D` (`--accent-hover #F28852`, `--accent-tint #FFF3EC`).
+- Schrift Pretendard, Zahlen/Timer mit `font-variant-numeric: tabular-nums`.
 
 ## Konventionen
 
-- Arbeitsbranch: `V1`. Skripte nur in `js/`, Styles nur in `style/`, keine Inline-Blöcke in index.html.
+- Arbeitsbranch: `V2` (Refactor ohne Tailwind; `V1` = alter Stand mit Tailwind).
+- Skripte nur in `js/`, Styles nur in `style/`, keine Inline-Styles/-Skripte und keine `onclick` in index.html.
+- Neue Elemente: Klasse in der passenden CSS-Datei anlegen; per JS erzeugtes Markup als `<template>` in index.html.
 - Kein Build-Tool einführen, solange nicht abgesprochen.
