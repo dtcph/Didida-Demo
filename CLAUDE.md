@@ -33,7 +33,8 @@ Design-Specs stehen in `didida_doku.md` (Quelle der Wahrheit für Inhalte).
   (z-index 200, `pointer-events:none`) über allem; Bildschirm = `.iphone-frame` in der Aussparung
   (x 24..426, y 23..897). `.device` wird per `zoom` (`fitDevice()` in `js/home.js`) ans Fenster angepasst.
   Darüber liegt `#island` (z-index 210, exakt auf der Bezel-Insel, Ruhezustand unsichtbar) – gesteuert von `js/island.js`:
-  `showIslandAlert(text)` (kurzer Alert; `step.diText` bei jedem Schritt außer „디디다 · …"-Füllern),
+  `showIslandAlert(text, priority)` (kurzer Alert; `step.diText`/`diPriority` aus story.json, außer „디디다 · …"-Füllern).
+  Die Insel zeigt immer nur EINE Info: kommen mehrere kurz hintereinander, gewinnt die höchste `diPriority` (Gleichstand: neueste),
   `setIslandLive(text)` (Live-Anzeige, z. B. 20-Min.-Spaziertimer ab 16:30), `resetIsland()`.
 - `img/Status bar - iPhone.png` – weißes Statusbar-Bild (402x62); nur der Icon-Ausschnitt (Signal/WLAN/Akku) wird
   per `.status-icons` (dunkel gefärbt) genutzt. Die Uhrzeit bleibt Text (`#ios-clock`), da die Demo sie pro Schritt setzt.

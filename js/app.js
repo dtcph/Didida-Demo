@@ -33,7 +33,9 @@ const storyReady = fetch("js/json/story.json")
       "position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9999;max-width:420px;padding:12px 16px;border-radius:12px;background:#18191B;color:#fff;font:600 13px/1.5 Pretendard,sans-serif;text-align:center";
     msg.innerHTML =
       "Storyboard (js/json/story.json) konnte nicht geladen werden.<br/>Bitte die Seite über einen lokalen Server öffnen (z. B. Live Server).";
-    document.addEventListener("DOMContentLoaded", () => document.body.appendChild(msg));
+    document.addEventListener("DOMContentLoaded", () =>
+      document.body.appendChild(msg),
+    );
     if (document.body) document.body.appendChild(msg);
     throw err;
   });
@@ -443,7 +445,8 @@ function typePreviewText(text, instant) {
   const tick = () => {
     i += 1;
     input.value = chars.slice(0, i).join("");
-    typewriterTimer = i < chars.length ? setTimeout(tick, TYPEWRITER_DELAY_MS) : null;
+    typewriterTimer =
+      i < chars.length ? setTimeout(tick, TYPEWRITER_DELAY_MS) : null;
   };
   typewriterTimer = setTimeout(tick, 250);
 }
@@ -458,7 +461,7 @@ function renderStep(idx, instant) {
   if (dayPill) dayPill.textContent = step.dayPill;
   // Dynamic Island: kurzer Alert, wenn Didi sich etwas merkt / etwas passiert (Füll-Texte „디디다 · …" ausgenommen)
   if (!instant && step.diText && !step.diText.startsWith("디디다 ·")) {
-    showIslandAlert(step.diText);
+    showIslandAlert(step.diText, step.diPriority || 0);
   }
   updateChapterPillUI(step.chapter);
 
@@ -535,6 +538,7 @@ function openProactiveTakeover(stepIdx, isReplay) {
       `;
 
   overlay.classList.remove("hidden");
+  clearIslandAlerts(); // Vollbild-Alarm: keine Insel-Alerts
 }
 
 // Dritter Button unter dem Call-to-Action: „취소" löst in der Demo dasselbe aus wie der Haupt-Button.
@@ -1011,7 +1015,7 @@ function renderWeeklyTimeline() {
     }
 
     // Fixed height 66px so max 5 items are visible inside the 368px scroll box
-    row.className = `${rowStyle} rounded-[16px] px-3.5 h-[66px] flex items-center justify-between gap-2 transition-all`;
+    row.className = `${rowStyle} rounded-[16px] h-[66px] flex items-center justify-between gap-2 transition-all`;
     row.innerHTML = `
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="${timeStyle}">${item.time}</span>
