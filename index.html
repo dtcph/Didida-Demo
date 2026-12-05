@@ -39,7 +39,11 @@
              ===================================================================== -->
         <header class="statusbar">
           <span id="ios-clock" class="statusbar-clock">22:05</span>
-          <div class="status-icons" role="img" aria-label="Signal, WLAN, Akku"></div>
+          <div
+            class="status-icons"
+            role="img"
+            aria-label="Signal, WLAN, Akku"
+          ></div>
         </header>
 
         <!-- =====================================================================
@@ -72,16 +76,33 @@
             <div id="chapter-menu" class="chapter-menu hidden" role="menu">
               <div class="chapter-menu-label">
                 <span>챕터로 이동</span>
-                <span id="step-progress-text" class="chapter-menu-progress">메시지 1 / 17</span>
+                <span id="step-progress-text" class="chapter-menu-progress"
+                  >메시지 1 / 17</span
+                >
               </div>
-              <button class="chapter-menu-item" role="menuitem" data-chapter="1">
-                <span>1. 일요일 온보딩</span><span class="chapter-check">✓</span>
+              <button
+                class="chapter-menu-item"
+                role="menuitem"
+                data-chapter="1"
+              >
+                <span>1. 일요일 온보딩</span
+                ><span class="chapter-check">✓</span>
               </button>
-              <button class="chapter-menu-item" role="menuitem" data-chapter="2">
-                <span>2. 월요일 낮·조정</span><span class="chapter-check">✓</span>
+              <button
+                class="chapter-menu-item"
+                role="menuitem"
+                data-chapter="2"
+              >
+                <span>2. 월요일 낮·조정</span
+                ><span class="chapter-check">✓</span>
               </button>
-              <button class="chapter-menu-item" role="menuitem" data-chapter="3">
-                <span>3. 오후·저녁 회고</span><span class="chapter-check">✓</span>
+              <button
+                class="chapter-menu-item"
+                role="menuitem"
+                data-chapter="3"
+              >
+                <span>3. 오후·저녁 회고</span
+                ><span class="chapter-check">✓</span>
               </button>
             </div>
           </div>
@@ -102,8 +123,18 @@
                 aria-label="첨부 및 다음 단계"
                 class="composer-attach ios-btn"
               >
-                <svg class="icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                <svg
+                  class="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 4v16m8-8H4"
+                  />
                 </svg>
               </button>
 
@@ -123,8 +154,18 @@
                 aria-label="전송 (다음 메시지)"
                 class="composer-send ios-btn"
               >
-                <svg class="icon" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                <svg
+                  class="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 10l7-7m0 0l7 7m-7-7v18"
+                  />
                 </svg>
               </button>
             </div>
@@ -138,17 +179,30 @@
           <div class="schedule-head-card ios-glass-card">
             <div class="schedule-head">
               <div>
-                <span class="schedule-kicker">주간 학습 캘린더 · 12월 2주차</span>
-                <h2 id="schedule-day-heading" class="schedule-day-heading">월요일 일정 · 7개 항목</h2>
+                <span class="schedule-kicker"
+                  >주간 학습 캘린더 · 12월 2주차</span
+                >
+                <h2 id="schedule-day-heading" class="schedule-day-heading">
+                  월요일 일정 · 7개 항목
+                </h2>
               </div>
-              <span id="schedule-mode-badge" class="schedule-badge schedule-badge--base">기본 루틴</span>
+              <span
+                id="schedule-mode-badge"
+                class="schedule-badge schedule-badge--base"
+                >기본 루틴</span
+              >
             </div>
 
             <!-- Banner, sobald das 50/10-Muster aktiv ist (ab Schritt 17) -->
-            <div id="fifty-ten-banner" class="fifty-ten-banner ios-glass-accent animate-in hidden">
+            <div
+              id="fifty-ten-banner"
+              class="fifty-ten-banner ios-glass-accent animate-in hidden"
+            >
               <div class="fifty-ten-banner-main">
                 <span class="fifty-ten-banner-dot"></span>
-                <span class="fifty-ten-banner-text">50분 집중 + 10분 휴식 패턴 적용됨</span>
+                <span class="fifty-ten-banner-text"
+                  >50분 집중 + 10분 휴식 패턴 적용됨</span
+                >
               </div>
               <span class="fifty-ten-banner-note">화~금 오후</span>
             </div>
@@ -161,13 +215,20 @@
             <div class="timeline-box-head">
               <div class="timeline-box-title-wrap">
                 <span class="timeline-box-dot"></span>
-                <span id="timeline-box-title" class="timeline-box-title">타임라인 상세</span>
+                <span id="timeline-box-title" class="timeline-box-title"
+                  >타임라인 상세</span
+                >
               </div>
-              <span id="scroll-hint-label" class="timeline-scroll-hint">아래로 스크롤하여 더보기 ↕</span>
+              <span id="scroll-hint-label" class="timeline-scroll-hint"
+                >아래로 스크롤하여 더보기 ↕</span
+              >
             </div>
 
             <!-- Einträge des gewählten Tages (aus Template „tpl-timeline-row“) -->
-            <div id="timeline-scroll-box" class="timeline-list ios-scroll"></div>
+            <div
+              id="timeline-scroll-box"
+              class="timeline-list ios-scroll"
+            ></div>
           </div>
         </section>
 
@@ -175,7 +236,10 @@
              VOLLBILD-ALARM (Takeover): Schritte 10, 13, 14, 15, 16 und
              erneutes Öffnen über eine Alarm-Karte im Chat
              ===================================================================== -->
-        <div id="proactive-overlay" class="takeover-overlay takeover-enter hidden">
+        <div
+          id="proactive-overlay"
+          class="takeover-overlay takeover-enter hidden"
+        >
           <!-- Alert-Layout (Morgen-Alarm), befüllt aus Template „tpl-alert“ -->
           <div id="takeover-alert" class="takeover-alert"></div>
 
@@ -183,13 +247,17 @@
           <div class="takeover-header">
             <div class="takeover-badge">
               <span class="takeover-badge-dot"></span>
-              <span id="takeover-badge" class="takeover-badge-text">디디 먼저 알림</span>
+              <span id="takeover-badge" class="takeover-badge-text"
+                >디디 먼저 알림</span
+              >
             </div>
             <div class="takeover-icon-circle alarm-halo">
               <span id="takeover-icon" class="takeover-icon">☀️</span>
             </div>
             <p id="takeover-time-big" class="takeover-time">08:10</p>
-            <h2 id="takeover-title" class="takeover-title">좋은 아침이야, 지우야 ☀️</h2>
+            <h2 id="takeover-title" class="takeover-title">
+              좋은 아침이야, 지우야 ☀️
+            </h2>
           </div>
 
           <!-- Inhalt aus story.json (takeover.bodyHtml) -->
@@ -197,8 +265,19 @@
 
           <!-- Buttons: Haupt-Button + „취소“ (bzw. „미루기“) -->
           <div id="takeover-actions" class="takeover-actions">
-            <button data-action="takeover-confirm" class="takeover-primary ios-btn">확인</button>
-            <button type="button" data-action="takeover-cancel" class="takeover-cancel ios-btn">취소</button>
+            <button
+              data-action="takeover-confirm"
+              class="takeover-primary ios-btn"
+            >
+              확인
+            </button>
+            <button
+              type="button"
+              data-action="takeover-cancel"
+              class="takeover-cancel ios-btn"
+            >
+              취소
+            </button>
           </div>
         </div>
 
@@ -207,19 +286,49 @@
              ===================================================================== -->
         <footer class="tabbar ios-glass-chrome">
           <div class="tabbar-grid">
-            <button data-action="tab" data-tab="chat" id="main-tab-chat" class="tab-btn tab-btn--active ios-btn">
+            <button
+              data-action="tab"
+              data-tab="chat"
+              id="main-tab-chat"
+              class="tab-btn tab-btn--active ios-btn"
+            >
               <div id="main-tab-icon-chat" class="tab-btn-icon">
-                <svg class="icon tab-icon-chat" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                <svg
+                  class="icon tab-icon-chat"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+                  />
                 </svg>
               </div>
               <span class="tab-btn-label">디디 채팅</span>
             </button>
 
-            <button data-action="tab" data-tab="schedule" id="main-tab-schedule" class="tab-btn tab-btn--idle tab-btn--with-dot ios-btn">
+            <button
+              data-action="tab"
+              data-tab="schedule"
+              id="main-tab-schedule"
+              class="tab-btn tab-btn--idle tab-btn--with-dot ios-btn"
+            >
               <div id="main-tab-icon-schedule" class="tab-btn-icon">
-                <svg class="icon" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                <svg
+                  class="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
                 </svg>
               </div>
               <span class="tab-btn-label">주간 일정</span>
@@ -227,7 +336,11 @@
             </button>
           </div>
 
-          <button id="home-indicator-btn" class="home-indicator-btn" aria-label="홈 화면으로">
+          <button
+            id="home-indicator-btn"
+            class="home-indicator-btn"
+            aria-label="홈 화면으로"
+          >
             <div class="home-indicator-bar"></div>
           </button>
         </footer>
@@ -239,7 +352,11 @@
 
         <!-- Homescreen: Klick auf das DIDIDA-Icon öffnet die App -->
         <div id="home-screen" class="home-screen">
-          <button id="didida-launcher" class="home-hotspot" aria-label="디디다 앱 열기"></button>
+          <button
+            id="didida-launcher"
+            class="home-hotspot"
+            aria-label="디디다 앱 열기"
+          ></button>
         </div>
       </main>
 
@@ -261,13 +378,21 @@
 
     <!-- Zeitstempel-Trenner im Chat -->
     <template id="tpl-chat-divider">
-      <div class="chat-divider"><span class="chat-divider-label" data-slot="text"></span></div>
+      <div class="chat-divider">
+        <span class="chat-divider-label" data-slot="text"></span>
+      </div>
     </template>
 
     <!-- Didi-Nachricht (auch Planänderung und Abschluss; Chips optional) -->
     <template id="tpl-didi-message">
       <div class="msg-row">
-        <div class="didi-avatar"><img src="img/Logo.svg" alt="디디다" class="didi-logo didi-avatar-logo" /></div>
+        <div class="didi-avatar">
+          <img
+            src="img/Logo.svg"
+            alt="디디다"
+            class="didi-logo didi-avatar-logo"
+          />
+        </div>
         <div class="didi-bubble" data-part="bubble">
           <p class="didi-bubble-text" data-html="text"></p>
           <div class="chip-row" data-part="chips"></div>
@@ -297,31 +422,67 @@
         <div id="scan-beam-bar" class="scan-beam-bar hidden"></div>
         <div class="scan-card-head">
           <span class="scan-card-title">내 학습 자료 사진 (3장)</span>
-          <span id="scan-card-status" class="scan-card-status" data-idle="업로드 준비됨" data-done="스캔 완료 ✓"></span>
+          <span
+            id="scan-card-status"
+            class="scan-card-status"
+            data-idle="업로드 준비됨"
+            data-done="스캔 완료 ✓"
+          ></span>
         </div>
         <div class="scan-doc-list">
           <div class="scan-doc">
             <span>📄 수학·국어 인강 커리큘럼 표</span>
-            <span class="scan-doc-pill" data-idle="대기" data-done="32강 인식"></span>
+            <span
+              class="scan-doc-pill"
+              data-idle="대기"
+              data-done="32강 인식"
+            ></span>
           </div>
           <div class="scan-doc">
             <span>🏫 독서실 운영 시간 및 휴무일</span>
-            <span class="scan-doc-pill" data-idle="대기" data-done="반영됨"></span>
+            <span
+              class="scan-doc-pill"
+              data-idle="대기"
+              data-done="반영됨"
+            ></span>
           </div>
           <div class="scan-doc">
             <span>🗓️ 영어 단과 학원 시간표 (화·목 19:00)</span>
-            <span class="scan-doc-pill" data-idle="대기" data-done="고정 등록"></span>
+            <span
+              class="scan-doc-pill"
+              data-idle="대기"
+              data-done="고정 등록"
+            ></span>
           </div>
         </div>
-        <button id="inline-scan-btn" data-action="scan" data-busy="자료 분석 중..." class="scan-btn ios-btn" data-part="button">📸 스캔</button>
+        <button
+          id="inline-scan-btn"
+          data-action="scan"
+          data-busy="자료 분석 중..."
+          class="scan-btn ios-btn"
+          data-part="button"
+        >
+          📸 스캔
+        </button>
       </div>
     </template>
 
     <!-- Alarm-Karte im Verlauf (klickbar → Alarm erneut öffnen) -->
     <template id="tpl-alarm-card">
       <div class="msg-row">
-        <div class="didi-avatar"><img src="img/Logo.svg" alt="디디다" class="didi-logo didi-avatar-logo" /></div>
-        <div data-action="replay-takeover" role="button" tabindex="0" class="alarm-card didi-bubble didi-bubble--wide ios-btn ios-glass-accent">
+        <div class="didi-avatar">
+          <img
+            src="img/Logo.svg"
+            alt="디디다"
+            class="didi-logo didi-avatar-logo"
+          />
+        </div>
+        <div
+          data-action="replay-takeover"
+          role="button"
+          tabindex="0"
+          class="alarm-card didi-bubble didi-bubble--wide ios-btn ios-glass-accent"
+        >
           <div class="alarm-card-head">
             <span class="alarm-card-badge">디디 먼저 알림</span>
             <span class="alarm-card-time" data-slot="time"></span>
@@ -359,9 +520,23 @@
 
     <!-- Alert-Layout des Morgen-Alarms -->
     <template id="tpl-alert">
-      <button data-action="takeover-confirm" class="alert-back ios-btn" aria-label="뒤로">
-        <svg class="alert-back-icon" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7" />
+      <button
+        data-action="takeover-confirm"
+        class="alert-back ios-btn"
+        aria-label="뒤로"
+      >
+        <svg
+          class="alert-back-icon"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15 5l-7 7 7 7"
+          />
         </svg>
       </button>
       <h2 class="alert-title" data-slot="title"></h2>
@@ -374,8 +549,17 @@
       </div>
       <div class="alert-timetable-label" data-slot="timetableTitle"></div>
       <div class="alert-timetable ios-scroll" data-part="timetable"></div>
-      <button data-action="takeover-confirm" class="alert-primary ios-btn" data-slot="primary"></button>
-      <button type="button" data-action="takeover-cancel" class="takeover-cancel ios-btn" data-slot="cancel"></button>
+      <button
+        data-action="takeover-confirm"
+        class="alert-primary ios-btn"
+        data-slot="primary"
+      ></button>
+      <button
+        type="button"
+        data-action="takeover-cancel"
+        class="takeover-cancel ios-btn"
+        data-slot="cancel"
+      ></button>
     </template>
 
     <!-- Zeile in der Timetable des Alert-Layouts -->
@@ -388,7 +572,9 @@
 
     <!-- Zeile in der Dynamic Island -->
     <template id="tpl-island-line">
-      <div class="island-line"><span class="island-dot"></span><span data-slot="text"></span></div>
+      <div class="island-line">
+        <span class="island-dot"></span><span data-slot="text"></span>
+      </div>
     </template>
 
     <!-- Bibliothek: Lottie (Logo-Reveal) -->

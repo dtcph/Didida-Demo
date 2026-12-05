@@ -14,8 +14,9 @@
   padding-right: 1.5rem;
   padding-bottom: 2rem;
   padding-top: 3.5rem;
-  -webkit-backdrop-filter: blur(120px);
-  backdrop-filter: blur(120px);
+  /*  -webkit-backdrop-filter: blur(120px);
+  backdrop-filter: blur(120px); */
+  background: var(--bg-secondary);
 }
 
 /* ---------- Kopf: Badge, Icon, große Uhrzeit, Titel ---------- */
@@ -225,7 +226,7 @@
   border-radius: 12px;
   background-color: var(--ink-primary);
   font-size: 16px;
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .tk-playlist-title {
@@ -243,7 +244,7 @@
   border-radius: 9999px;
   border-width: 1px;
   border-color: rgba(255, 158, 109, 0.4);
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   padding-left: 0.625rem;
   padding-right: 0.625rem;
   padding-top: 0.25rem;
@@ -285,7 +286,7 @@
 
 .tk-summary-chip {
   border-radius: 9999px;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   padding-left: 0.625rem;
   padding-right: 0.625rem;
   padding-top: 0.125rem;
