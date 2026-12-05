@@ -31,6 +31,14 @@
   user-select: none;
 }
 
+/* Titel des aktiven Tabs zwischen Logo und ⋮-Menü */
+.navbar-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink-secondary);
+}
+
 /* ⋮-Button und Menü-Container */
 .chapter-menu-wrap {
   position: relative;

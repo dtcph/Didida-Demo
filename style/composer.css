@@ -4,8 +4,8 @@
 
 .composer {
   flex-shrink: 0;
-  border-top-width: 1px;
-  border-color: rgba(236, 238, 240, 0.9);
+  /* border-top-width: 1px;
+  border-color: rgba(236, 238, 240, 0.9); */
   padding-left: 0.875rem;
   padding-right: 0.875rem;
   padding-bottom: 92px;
